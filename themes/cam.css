@@ -1,7 +1,6 @@
 /* cam: the Cam Panel look. Appended (not recoloured) to the stylesheet when the colour theme is
    cam; glass.js rounds the corners for it. Neutral white frost instead of violet, a white hairline,
-   pill buttons, the soft blue accent (#8fb4ff on #101a33) for what is on. Harvis's robot keeps
-   its violet: nothing here touches face.js or robot.js. */
+   pill buttons, the soft blue accent (#8fb4ff on #101a33) for what is on. */
 
 /* Glass */
 .dynada-glass-tint {
