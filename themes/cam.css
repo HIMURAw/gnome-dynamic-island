@@ -1,6 +1,7 @@
 /* cam: the Cam Panel look. Appended (not recoloured) to the stylesheet when the colour theme is
    cam; glass.js rounds the corners for it. Neutral white frost instead of violet, a white hairline,
-   pill buttons, the soft blue accent (#8fb4ff on #101a33) for what is on. */
+   pill buttons, the soft blue accent (#8fb4ff on #101a33) for what is on. Harvis's robot keeps
+   its violet: nothing here touches face.js or robot.js. */
 
 /* Glass */
 .dynada-glass-tint {
@@ -16,8 +17,7 @@
 }
 
 .dynada-island,
-.dynada-bubble,
-.dynada-command {
+.dynada-bubble {
   color: #f4f1ff;
   -glass-frame-color: rgba(255, 255, 255, 0.17);
 }
@@ -27,8 +27,7 @@
 }
 
 /* Cards and tiles: a lighter frost with a top highlight */
-.dynada-card,
-.dynada-side-card {
+.dynada-card {
   background-color: rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
@@ -150,76 +149,4 @@
 .popup-menu .dynada-glass-menu .message:hover,
 .popup-menu .dynada-glass-menu .message:focus {
   background-color: rgb(54, 50, 76);
-}
-
-/* Side islands */
-.dynada-side-search {
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.17);
-}
-
-.dynada-side-row-item:hover,
-.dynada-side-app:hover,
-.dynada-side-process:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.dynada-side-link,
-.dynada-side-status,
-.dynada-side-timer:running,
-.dynada-side-calc-result {
-  color: #8fb4ff;
-}
-
-.dynada-side-app-dot,
-.dynada-side-bar {
-  background-color: #8fb4ff;
-}
-
-.dynada-side-go:checked {
-  color: #101a33;
-  background-color: #8fb4ff;
-}
-
-.dynada-side-chip:checked {
-  color: #f4f1ff;
-  background-color: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.dynada-side-ask {
-  background-gradient-start: rgba(255, 255, 255, 0.12);
-  background-gradient-end: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.17);
-}
-
-.dynada-side-send {
-  color: #101a33;
-  background-color: #8fb4ff;
-}
-
-.dynada-side-send:hover {
-  background-color: #a9c5ff;
-}
-
-.dynada-side-toggle {
-  border-radius: 14px;
-}
-
-.dynada-side-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.dynada-side-toggle:checked {
-  color: #101a33;
-  background-color: #8fb4ff;
-}
-
-.dynada-side-toggle:checked:hover {
-  background-color: #a9c5ff;
-}
-
-.dynada-side-toggle:checked .dynada-side-toggle-state {
-  color: rgba(16, 26, 51, 0.7);
 }

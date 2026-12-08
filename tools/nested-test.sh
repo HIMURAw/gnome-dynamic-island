@@ -7,6 +7,7 @@
 # A steps file is bash, sourced inside the nested session, with:
 #   ev 'JS'      evaluate in the nested shell (X is the extension object)
 #   shot NAME    screenshot to OUT/NAME.png
+# VIEW=1 opens it on the devkit window's own monitor, to look at and use by hand.
 # The nested session shares dconf, /run/user/$UID and the data directories with
 # the real one, so afterwards: the "extensions disabled" marker it leaves is
 # removed, the document portal it unmounts is restarted, and the chat history is
@@ -24,7 +25,9 @@ had_marker=0; [ -e "$marker" ] && had_marker=1
 inner=$(mktemp)
 cat >"$inner" <<'INNER'
 #!/bin/bash
-gnome-shell --devkit --wayland --unsafe-mode --virtual-monitor 1600x1000 >"$OUT/shell.log" 2>&1 </dev/null &
+# VIEW=1: one monitor, the one the devkit window shows, to look at it by hand.
+if [ "${VIEW:-0}" = 1 ]; then monitor=(); else monitor=(--virtual-monitor 1600x1000); fi
+gnome-shell --devkit --wayland --unsafe-mode "${monitor[@]}" >"$OUT/shell.log" 2>&1 </dev/null &
 PID=$!
 for _ in $(seq 40); do
   gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.Eval '1' \

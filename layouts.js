@@ -17,6 +17,7 @@ class TopCenterLayout extends Clutter.LayoutManager {
         // hidden ones take no room.
         this.extraRight = [];
         this.extraLeft = [];
+        this.wings = null;
     }
 
     vfunc_get_preferred_width(_container, _forHeight) {
@@ -28,6 +29,10 @@ class TopCenterLayout extends Clutter.LayoutManager {
     }
 
     vfunc_allocate(container, box) {
+        for (const child of container.get_children()) {
+            if (child._styleAnchor)
+                child.allocate(new Clutter.ActorBox());
+        }
         if (!this.center)
             return;
         const size = actor => {
@@ -40,6 +45,31 @@ class TopCenterLayout extends Clutter.LayoutManager {
         const y = box.y1 + this._margin;
         this.center.allocate(new Clutter.ActorBox({x1: cx, y1: y, x2: cx + cw, y2: y + ch}));
 
+        // ios: the side icons sit over the drop's wings: centred `offset` px out from the body's
+        // edge (the body is `room` px in from each side of the island actor), outward in order.
+        if (this.wings) {
+            const {room, offset} = this.wings;
+            // the body's edges: while the island morphs its body is narrower than its actor
+            const half = (this.center.shapeWidth ?? cw - 2 * room) / 2;
+            const mid = cx + cw / 2;
+            let lx = mid - half - offset;
+            for (const side of [this.left, ...this.extraLeft]) {
+                if (!side?.visible)
+                    continue;
+                const [w, h] = size(side);
+                side.allocate(new Clutter.ActorBox({x1: Math.round(lx - w / 2), y1: y, x2: Math.round(lx + w / 2), y2: y + h}));
+                lx -= w;
+            }
+            let rx = mid + half + offset;
+            for (const side of [this.right, ...this.extraRight]) {
+                if (!side?.visible)
+                    continue;
+                const [w, h] = size(side);
+                side.allocate(new Clutter.ActorBox({x1: Math.round(rx - w / 2), y1: y, x2: Math.round(rx + w / 2), y2: y + h}));
+                rx += w;
+            }
+            return;
+        }
         let left = cx - this._gap;
         for (const side of [this.left, ...this.extraLeft]) {
             if (!side)
@@ -71,8 +101,12 @@ class TileGridLayout extends Clutter.LayoutManager {
     // maxSpan: the most columns one item may take. A panel indicator that reports a huge width
     // for a moment (Astra Monitor's graphs, before their history fills) would otherwise take a
     // whole row and the island would open stretched until it settled.
-    _init(columns, rowHeight, gap, maxSpan = columns) {
+    // fill: spare columns stretch a row's items to both edges; center: a short last row is
+    // centered. Both off (iOS round buttons): every item keeps its own span, rows start left.
+    _init(columns, rowHeight, gap, maxSpan = columns, {fill = true, center = true} = {}) {
         super._init();
+        this._fill = fill;
+        this._center = center;
         this._maxSpan = maxSpan;
         this._columns = columns;
         this._rowHeight = rowHeight;
@@ -110,8 +144,8 @@ class TileGridLayout extends Clutter.LayoutManager {
         }
         for (const row of rows) {
             row.items.sort((a, b) => a.order - b.order);
-            row.centered = row === rows[rows.length - 1] && rows.length > 1 && row.used * 2 <= cols;
-            if (row.centered)
+            row.centered = this._center && row === rows[rows.length - 1] && rows.length > 1 && row.used * 2 <= cols;
+            if (row.centered || !this._fill)
                 continue;
             // Spare columns go to the narrowest items first, so icons grow evenly.
             let spare = cols - row.used;

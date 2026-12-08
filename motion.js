@@ -16,6 +16,12 @@ export function smokeOn() {
     return Boolean(currentPalette().smoke) && St.Settings.get().enable_animations;
 }
 
+// iOS (liquid themes): the same out-of-a-blur arrival, but a view comes as one piece with the
+// glass, not row by row, and the springs are iOS's (a single clear bounce on the island).
+export function iosOn() {
+    return Boolean(currentPalette().liquid) && St.Settings.get().enable_animations;
+}
+
 // Blurs the actor's own pixels (its content, not what is behind it) by radius px, 0 removes it.
 function setBlur(actor, radius) {
     let effect = actor.get_effect(EFFECT);
@@ -120,4 +126,23 @@ export function concealAll(actors, {delay = 0, step = 25, maxSteps = 6, ...rest}
 export function clearSmoke(actor) {
     stopSmoke(actor);
     setBlur(actor, 0);
+}
+
+// Overshooting modes run past the end value and come back. Opacity is a byte: past 255 it wraps
+// round to almost 0, and the actor blinks out near the end of its entrance (the control center's
+// rows did, every opening: "icons do not load smoothly", 2026-12-08). ease() with the opacity
+// split off onto a plain curve; everything else (and onComplete) keeps the given mode.
+const OVERSHOOT = new Set(['EASE_IN_BACK', 'EASE_OUT_BACK', 'EASE_IN_OUT_BACK',
+    'EASE_IN_ELASTIC', 'EASE_OUT_ELASTIC', 'EASE_IN_OUT_ELASTIC']
+    .map(n => Clutter.AnimationMode[n]));
+
+export function easeSafe(actor, params) {
+    if (!('opacity' in params) || !OVERSHOOT.has(params.mode)) {
+        actor.ease(params);
+        return;
+    }
+    const {opacity, ...rest} = params;
+    actor.ease({opacity, delay: params.delay ?? 0, duration: Math.round((params.duration ?? 250) * 0.6),
+        mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+    actor.ease(rest);
 }

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dynamic Island\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 11:04+0300\n"
+"POT-Creation-Date: 2026-12-08 17:20+0300\n"
 "PO-Revision-Date: 2026-09-29 23:00+0300\n"
 "Last-Translator: Umut Öztürk\n"
 "Language-Team: Turkish\n"
@@ -13,108 +13,208 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: extension.js:363
+#: extension.js:538
 msgid "Open Dynamic Island"
 msgstr "Dinamik Adayı aç"
 
-#: extension.js:417
+#: extension.js:634
 msgid "Close Dynamic Island"
 msgstr "Dinamik Adayı kapat"
 
-#: extension.js:448 extension.js:607
+#: extension.js:665 extension.js:936
 msgid "Mute or unmute"
 msgstr "Sesi kapat/aç"
 
-#: extension.js:454 extension.js:613
+#: extension.js:671 extension.js:942
 msgid "Volume"
 msgstr "Ses düzeyi"
 
-#: extension.js:524
+#: extension.js:741
+msgid "Tap to resize · drag to move · drop onto another to group"
+msgstr ""
+
+#: extension.js:795 extension.js:847
+msgid "Edit controls"
+msgstr ""
+
+#: extension.js:815
 msgid "Back"
 msgstr "Geri"
 
-#: extension.js:594
+#: extension.js:847
+msgid "Done"
+msgstr ""
+
+#: extension.js:923
 msgid "Previous"
 msgstr "Önceki"
 
-#: extension.js:595
+#: extension.js:924
 msgid "Play or pause"
 msgstr "Oynat/duraklat"
 
-#: extension.js:596
+#: extension.js:925
 msgid "Next"
 msgstr "Sonraki"
 
-#: extension.js:628
+#: extension.js:957
 msgid "Open notification"
 msgstr "Bildirimi aç"
 
-#: extension.js:698 center.js:204
+#: extension.js:1047 center.js:211
 msgid "Notifications"
 msgstr "Bildirimler"
 
-#: extension.js:734 prefs.js:96
+#: extension.js:1095 prefs.js:143
 msgid "Now playing"
 msgstr "Şimdi çalan"
 
+#: extension.js:1158 extension.js:1894 extension.js:1914
+msgid "Phone"
+msgstr ""
+
+#: extension.js:1159
+#, fuzzy
+msgid "charging"
+msgstr "Şarj oluyor"
+
+#: extension.js:1160 extension.js:1730
+#, fuzzy
+msgid "Connected"
+msgstr "Bağlantı"
+
+#: extension.js:1203 extension.js:3320
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+#: extension.js:1705
+#, fuzzy
+msgid "Now"
+msgstr "şimdi"
+
+#: extension.js:1706
+#, fuzzy, javascript-format
+msgid "%s · in %d min"
+msgstr "%d sa %d dk"
+
+#: extension.js:1726 palette.js:426
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: extension.js:1730
+msgid "Headphones"
+msgstr ""
+
+#: extension.js:1730
+#, javascript-format
+msgid "Connected · %d%%"
+msgstr ""
+
+#: extension.js:1776
+msgid "Screenshot"
+msgstr ""
+
+#: extension.js:1874
+msgid "Shelf"
+msgstr ""
+
+#: extension.js:1922
+msgid "Find phone"
+msgstr ""
+
+#: extension.js:1923
+#, fuzzy
+msgid "Send file"
+msgstr "Son dosyalar"
+
+#: extension.js:1924
+msgid "Browse files"
+msgstr ""
+
+#: extension.js:1925
+#, fuzzy
+msgid "Send clipboard"
+msgstr "Pano"
+
+#: extension.js:1926
+#, fuzzy
+msgid "Get clipboard"
+msgstr "Pano"
+
+#: extension.js:1927
+msgid "Messages"
+msgstr ""
+
+#: extension.js:1928
+msgid "Phone music"
+msgstr ""
+
+#: extension.js:1929
+msgid "Keyboard"
+msgstr ""
+
+#: extension.js:1930
+msgid "Mute call"
+msgstr ""
+
+#: extension.js:1931
+msgid "Ping"
+msgstr ""
+
 #. Translators: battery percentage, e.g. "78%". Use %% for the percent sign.
-#: extension.js:1669
+#: extension.js:3298
 #, javascript-format
 msgid "%d%%"
 msgstr "%%%d"
 
-#: extension.js:1687
+#: extension.js:3316
 msgid "Fully charged"
 msgstr "Dolu"
 
-#: extension.js:1690
+#: extension.js:3319
 #, javascript-format
 msgid "Charging, full in %s"
 msgstr "Şarj oluyor, %s sonra dolu"
 
-#: extension.js:1691
-msgid "Charging"
-msgstr "Şarj oluyor"
-
-#: extension.js:1694
+#: extension.js:3323
 msgid "Plugged in, not charging"
 msgstr "Takılı, şarj beklemede"
 
-#: extension.js:1696
+#: extension.js:3325
 #, javascript-format
 msgid "%s left"
 msgstr "%s kaldı"
 
-#: extension.js:1697
+#: extension.js:3326
 msgid "On battery"
 msgstr "Pilde"
 
-#: extension.js:1705 center.js:345
+#: extension.js:3334 center.js:352
 #, javascript-format
 msgid "%d min"
 msgstr "%d dk"
 
-#: extension.js:1706
+#: extension.js:3335
 #, javascript-format
 msgid "%d h"
 msgstr "%d sa"
 
-#: extension.js:1706
+#: extension.js:3335
 #, javascript-format
 msgid "%d h %d min"
 msgstr "%d sa %d dk"
 
-#: extension.js:1854
+#: extension.js:3492
 msgid "Nothing is playing"
 msgstr "Hiçbir şey çalmıyor"
 
-#: prefs.js:13
+#: prefs.js:14
 msgid ""
 "Dash to Panel moves the top bar into its own panel. Use one or the other."
 msgstr ""
 "Dash to Panel üst çubuğu kendi paneline taşıyor. İkisinden birini kullanın."
 
-#: prefs.js:15
+#: prefs.js:16
 msgid ""
 "Just Perfection can hide or restyle the top bar. Leave its panel options at "
 "their defaults."
@@ -122,15 +222,15 @@ msgstr ""
 "Just Perfection üst çubuğu gizleyebilir ya da görünümünü değiştirebilir. "
 "Panel seçeneklerini varsayılanda bırakın."
 
-#: prefs.js:17
+#: prefs.js:18
 msgid "Hide Top Bar hides the same bar the island replaces. Turn it off."
 msgstr "Hide Top Bar, adanın yerini aldığı çubuğu gizliyor. Kapatın."
 
-#: prefs.js:19
+#: prefs.js:20
 msgid "Open Bar restyles the top bar. Turn it off."
 msgstr "Open Bar üst çubuğun görünümünü değiştiriyor. Kapatın."
 
-#: prefs.js:21
+#: prefs.js:22
 msgid ""
 "Blur my Shell: turn off its panel blur, or a strip can stay at the top of "
 "the screen."
@@ -138,139 +238,147 @@ msgstr ""
 "Blur my Shell: panel bulanıklığını kapatın, yoksa ekranın üstünde bir şerit "
 "kalabilir."
 
-#: prefs.js:39
+#: prefs.js:42
+msgid "Liquid Glass"
+msgstr ""
+
+#: prefs.js:43
+msgid "More clear ↔ more tinted (iOS theme)"
+msgstr ""
+
+#: prefs.js:83
 msgid "Behaviour"
 msgstr "Davranış"
 
-#: prefs.js:43
+#: prefs.js:87
 msgid "Slide out of the way"
 msgstr "Yoldan çekil"
 
-#: prefs.js:44
+#: prefs.js:88
 msgid "Rest the pointer on the top edge to bring it back"
 msgstr "Geri getirmek için imleci üst kenarda bekletin"
 
-#: prefs.js:46
+#: prefs.js:90
 msgid "Never"
 msgstr "Hiçbir zaman"
 
-#: prefs.js:47
+#: prefs.js:91
 msgid "In fullscreen"
 msgstr "Tam ekranda"
 
-#: prefs.js:48
+#: prefs.js:92
 msgid "When a window reaches under it"
 msgstr "Bir pencere altına girince"
 
-#: prefs.js:56
+#: prefs.js:100
 msgid "Notifications in the island"
 msgstr "Bildirimler adada"
 
-#: prefs.js:57
+#: prefs.js:101
 msgid "In place of GNOME's banners"
 msgstr "GNOME'un bildirim kutuları yerine"
 
-#: prefs.js:60
+#: prefs.js:102
+#, fuzzy
+msgid "Volume and brightness in the island"
+msgstr "Bildirimler adada"
+
+#: prefs.js:103
+#, fuzzy
+msgid "In place of GNOME's on-screen popups"
+msgstr "GNOME'un bildirim kutuları yerine"
+
+#: prefs.js:106
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: prefs.js:62
+#: prefs.js:108
 msgid "Frosted glass"
 msgstr "Buzlu cam"
 
-#: prefs.js:63
+#: prefs.js:109
 msgid "Turn off for a plain dark island on slower graphics"
 msgstr "Yavaş ekran kartlarında düz koyu ada için kapatın"
 
-#: prefs.js:66
+#: prefs.js:113
 msgid "Width of the open island"
 msgstr "Açık adanın genişliği"
 
-#: prefs.js:75
+#: prefs.js:122
 msgid "Primary monitor"
 msgstr "Ana monitör"
 
 #. Translators: a monitor in the list, e.g. "Monitor 2 (DELL U2720Q)".
-#: prefs.js:79 prefs.js:81
+#: prefs.js:126 prefs.js:128
 msgid "Monitor"
 msgstr "Monitör"
 
-#: prefs.js:90
+#: prefs.js:137
 msgid "Island"
 msgstr "Ada"
 
-#: prefs.js:91
+#: prefs.js:138
 msgid "What the island shows"
 msgstr "Adada neler görünsün"
 
-#: prefs.js:94
+#: prefs.js:141
 msgid "Notification center"
 msgstr "Bildirim merkezi"
 
-#: prefs.js:95
+#: prefs.js:142
 msgid "The bell on the left"
 msgstr "Soldaki zil"
 
-#: prefs.js:97
+#: prefs.js:144
 msgid "The bubble on the right"
 msgstr "Sağdaki baloncuk"
 
-#: prefs.js:98
-msgid "Side islands"
-msgstr "Yan adalar"
-
-#: prefs.js:99
-msgid ""
-"Push the pointer against the left or right edge: the launcher and focus on "
-"the left, tools on the right"
-msgstr "İşaretçiyi sol ya da sağ kenara it: solda başlatıcı ve odak, sağda araçlar"
-
-#: prefs.js:100
+#: prefs.js:145
 msgid "Microphone and camera"
 msgstr "Mikrofon ve kamera"
 
-#: prefs.js:101
+#: prefs.js:146
 msgid "Shows while they are in use; the microphone turns green while you talk"
 msgstr "Kullanılırken görünür; konuşurken mikrofon yeşile döner"
 
-#: prefs.js:102
+#: prefs.js:147
 msgid "Connectivity"
 msgstr "Bağlantı"
 
-#: prefs.js:103
+#: prefs.js:148
 msgid "Wi-Fi, Bluetooth, tethering, VPN"
 msgstr "Wi-Fi, Bluetooth, internet paylaşımı, VPN"
 
-#: prefs.js:104 apps.js:26 apps.js:92 apps.js:109
+#: prefs.js:149 apps.js:26 apps.js:92 apps.js:109
 msgid "Open apps"
 msgstr "Açık uygulamalar"
 
-#: prefs.js:105
+#: prefs.js:150
 msgid "Sliders"
 msgstr "Kaydırıcılar"
 
-#: prefs.js:106
+#: prefs.js:151
 msgid "Volume, microphone, brightness"
 msgstr "Ses, mikrofon, parlaklık"
 
-#: prefs.js:107
+#: prefs.js:152
 msgid "Toggles"
 msgstr "Düğmeler"
 
-#: prefs.js:108
+#: prefs.js:153
 msgid ""
 "Power mode, dark style, Do Not Disturb and toggles from other extensions"
 msgstr "Güç modu, karanlık stil, Rahatsız Etme ve diğer eklentilerin düğmeleri"
 
-#: prefs.js:109
+#: prefs.js:154
 msgid "Other extensions' icons"
 msgstr "Diğer eklentilerin simgeleri"
 
-#: prefs.js:112
+#: prefs.js:157
 msgid "Command palette"
 msgstr "Komut paleti"
 
-#: prefs.js:113
+#: prefs.js:158
 msgid ""
 "Super+Space: apps, calculator, timers, notes, Claude. Type ? to ask Claude, "
 "n to take a note."
@@ -278,27 +386,27 @@ msgstr ""
 "Super+Space: uygulamalar, hesap makinesi, zamanlayıcı, notlar, Claude. "
 "Claude'a sormak için ?, not almak için n yaz."
 
-#: prefs.js:116
+#: prefs.js:161
 msgid "Notes folder (searched, empty for none)"
 msgstr "Not klasörü (aranır, boşsa arama yok)"
 
-#: prefs.js:119
+#: prefs.js:164
 msgid "Quick notes go to (a path, or a folder inside the notes folder)"
 msgstr "Hızlı notların yeri (bir yol ya da not klasörü içinde bir klasör)"
 
-#: prefs.js:135
+#: prefs.js:180
 msgid "Compatibility"
 msgstr "Uyumluluk"
 
-#: prefs.js:136
+#: prefs.js:181
 msgid "These extensions also change the top bar"
 msgstr "Bu eklentiler de üst çubuğu değiştiriyor"
 
-#: prefs.js:150
+#: prefs.js:195
 msgid "About"
 msgstr "Hakkında"
 
-#: prefs.js:154
+#: prefs.js:199
 msgid "Report a problem or suggest an idea"
 msgstr "Sorun bildir ya da fikir öner"
 
@@ -306,7 +414,7 @@ msgstr "Sorun bildir ya da fikir öner"
 msgid "Do Not Disturb"
 msgstr "Rahatsız Etme"
 
-#: center.js:108 side.js:1207
+#: center.js:108
 msgid "Clear"
 msgstr "Temizle"
 
@@ -314,16 +422,16 @@ msgstr "Temizle"
 msgid "No notifications"
 msgstr "Bildirim yok"
 
-#: center.js:204
+#: center.js:211
 #, javascript-format
 msgid "Notifications · %d"
 msgstr "Bildirimler · %d"
 
-#: center.js:324 activities.js:260
+#: center.js:331 activities.js:270
 msgid "Dismiss"
 msgstr "Kapat"
 
-#: center.js:343
+#: center.js:350
 msgid "now"
 msgstr "şimdi"
 
@@ -367,7 +475,7 @@ msgstr "Sağlık %{n}"
 msgid "{n} cycles"
 msgstr "{n} döngü"
 
-#: palette.js:34 side.js:1494
+#: palette.js:34
 msgid "Note"
 msgstr "Not"
 
@@ -434,13 +542,9 @@ msgstr "Not olarak kaydet: %s"
 msgid "Note saved"
 msgstr "Not kaydedildi"
 
-#: palette.js:409 side.js:876
+#: palette.js:409
 msgid "Could not save the note"
 msgstr "Not kaydedilemedi"
-
-#: palette.js:426
-msgid "Copied"
-msgstr "Kopyalandı"
 
 #: palette.js:504
 #, javascript-format
@@ -476,187 +580,147 @@ msgstr "Claude cevap veremedi."
 msgid "Claude could not be started: %s"
 msgstr "Claude başlatılamadı: %s"
 
-#: activities.js:142
+#: activities.js:152
 msgid "Timer"
 msgstr "Zamanlayıcı"
 
-#: activities.js:188
+#: activities.js:198
 msgid "Time is up"
 msgstr "Süre doldu"
 
-#: side.js:83
+#~ msgid "Side islands"
+#~ msgstr "Yan adalar"
+
+#~ msgid ""
+#~ "Push the pointer against the left or right edge: the launcher and focus "
+#~ "on the left, tools on the right"
+#~ msgstr ""
+#~ "İşaretçiyi sol ya da sağ kenara it: solda başlatıcı ve odak, sağda araçlar"
+
 #, javascript-format
-msgid "%s h %s min"
-msgstr "%s sa %s dk"
+#~ msgid "%s h %s min"
+#~ msgstr "%s sa %s dk"
 
-#: side.js:83
 #, javascript-format
-msgid "%s min"
-msgstr "%s dk"
+#~ msgid "%s min"
+#~ msgstr "%s dk"
 
-#: side.js:276
-msgid "Focus session done"
-msgstr "Odak oturumu bitti"
+#~ msgid "Focus session done"
+#~ msgstr "Odak oturumu bitti"
 
-#: side.js:276
 #, javascript-format
-msgid "%s of %s. Today: %s"
-msgstr "%s %s. Bugün: %s"
+#~ msgid "%s of %s. Today: %s"
+#~ msgstr "%s %s. Bugün: %s"
 
-#: side.js:551 side.js:1123
-msgid "Other"
-msgstr "Diğer"
+#~ msgid "Other"
+#~ msgstr "Diğer"
 
-#: side.js:841
-msgid "Launch"
-msgstr "Başlat"
+#~ msgid "Launch"
+#~ msgstr "Başlat"
 
-#: side.js:850
-msgid "Search apps…"
-msgstr "Uygulama ara…"
+#~ msgid "Search apps…"
+#~ msgstr "Uygulama ara…"
 
-#: side.js:874
-msgid "Save as a quick note"
-msgstr "Hızlı not olarak kaydet"
+#~ msgid "Save as a quick note"
+#~ msgstr "Hızlı not olarak kaydet"
 
-#: side.js:874
-msgid "Into the inbox of the notes folder"
-msgstr "Not klasörünün gelen kutusuna"
+#~ msgid "Into the inbox of the notes folder"
+#~ msgstr "Not klasörünün gelen kutusuna"
 
-#: side.js:876
-msgid "Saved ✓"
-msgstr "Kaydedildi ✓"
+#~ msgid "Saved ✓"
+#~ msgstr "Kaydedildi ✓"
 
-#: side.js:882
-msgid "Apps"
-msgstr "Uygulamalar"
+#~ msgid "Apps"
+#~ msgstr "Uygulamalar"
 
-#: side.js:883
-msgid "All apps"
-msgstr "Tümü"
+#~ msgid "All apps"
+#~ msgstr "Tümü"
 
-#: side.js:894 side.js:1037
-msgid "Open windows"
-msgstr "Açık pencereler"
+#~ msgid "Open windows"
+#~ msgstr "Açık pencereler"
 
-#: side.js:900
-msgid "Modes"
-msgstr "Modlar"
+#~ msgid "Modes"
+#~ msgstr "Modlar"
 
-#: side.js:906
-msgid "Focus"
-msgstr "Odak"
+#~ msgid "Focus"
+#~ msgstr "Odak"
 
-#: side.js:911
-msgid "Recent files"
-msgstr "Son dosyalar"
+#~ msgid "End"
+#~ msgstr "Bitir"
 
-#: side.js:951
-msgid "End"
-msgstr "Bitir"
+#~ msgid "Close"
+#~ msgstr "Kapat"
 
-#: side.js:974
-msgid "Close"
-msgstr "Kapat"
-
-#: side.js:1037
 #, javascript-format
-msgid "Open windows · %s"
-msgstr "Açık pencereler · %s"
+#~ msgid "Open windows · %s"
+#~ msgstr "Açık pencereler · %s"
 
-#: side.js:1039
-msgid "No open windows"
-msgstr "Açık pencere yok"
+#~ msgid "No open windows"
+#~ msgstr "Açık pencere yok"
 
-#: side.js:1122 side.js:1123
-msgid "Study"
-msgstr "Ders"
+#~ msgid "Study"
+#~ msgstr "Ders"
 
-#: side.js:1123
-msgid "Code"
-msgstr "Kod"
+#~ msgid "Code"
+#~ msgstr "Kod"
 
-#: side.js:1146 side.js:1459
-msgid "Stop"
-msgstr "Durdur"
+#~ msgid "Stop"
+#~ msgstr "Durdur"
 
-#: side.js:1146
-msgid "Start"
-msgstr "Başlat"
+#~ msgid "Start"
+#~ msgstr "Başlat"
 
-#: side.js:1155
 #, javascript-format
-msgid "Today %s"
-msgstr "Bugün %s"
+#~ msgid "Today %s"
+#~ msgstr "Bugün %s"
 
-#: side.js:1174 side.js:1217
-msgid "Tools"
-msgstr "Araçlar"
+#~ msgid "Tools"
+#~ msgstr "Araçlar"
 
-#: side.js:1177
-msgid "Calculate"
-msgstr "Hesapla"
+#~ msgid "Calculate"
+#~ msgstr "Hesapla"
 
-#: side.js:1180 side.js:1279
-msgid "12*7, 5 km mi, 90 min h…"
-msgstr "12*7, 5 km mi, 90 dk sa…"
+#~ msgid "12*7, 5 km mi, 90 min h…"
+#~ msgstr "12*7, 5 km mi, 90 dk sa…"
 
-#: side.js:1183 side.js:1380
-msgid "Copied ✓"
-msgstr "Kopyalandı ✓"
+#~ msgid "Copied ✓"
+#~ msgstr "Kopyalandı ✓"
 
-#: side.js:1206
-msgid "Clipboard"
-msgstr "Pano"
+#~ msgid "Pick a color"
+#~ msgstr "Renk seç"
 
-#: side.js:1222
-msgid "Pick a color"
-msgstr "Renk seç"
+#~ msgid "Record screen"
+#~ msgstr "Ekran kaydı"
 
-#: side.js:1223
-msgid "Record screen"
-msgstr "Ekran kaydı"
+#~ msgid "Password"
+#~ msgstr "Şifre üret"
 
-#: side.js:1227
-msgid "Password"
-msgstr "Şifre üret"
+#~ msgid "Ask the screen"
+#~ msgstr "Ekrana sor"
 
-#: side.js:1229
-msgid "Ask the screen"
-msgstr "Ekrana sor"
+#~ msgid "Summarize page"
+#~ msgstr "Sayfayı özetle"
 
-#: side.js:1234
-msgid "Summarize page"
-msgstr "Sayfayı özetle"
+#~ msgid "System"
+#~ msgstr "Sistem"
 
-#: side.js:1253
-msgid "System"
-msgstr "Sistem"
+#~ msgid "CPU"
+#~ msgstr "İşlemci"
 
-#: side.js:1256
-msgid "CPU"
-msgstr "İşlemci"
+#~ msgid "Memory"
+#~ msgstr "Bellek"
 
-#: side.js:1256
-msgid "Memory"
-msgstr "Bellek"
+#~ msgid "Heat"
+#~ msgstr "Isı"
 
-#: side.js:1256
-msgid "Heat"
-msgstr "Isı"
+#~ msgid "Battery"
+#~ msgstr "Pil"
 
-#: side.js:1256
-msgid "Battery"
-msgstr "Pil"
+#~ msgid "Coming up"
+#~ msgstr "Yaklaşanlar"
 
-#: side.js:1273
-msgid "Coming up"
-msgstr "Yaklaşanlar"
+#~ msgid "Copied text shows up here"
+#~ msgstr "Kopyaladıkların burada görünür"
 
-#: side.js:1314
-msgid "Copied text shows up here"
-msgstr "Kopyaladıkların burada görünür"
-
-#: side.js:1351
-msgid "Color copied"
-msgstr "Renk kopyalandı"
+#~ msgid "Color copied"
+#~ msgstr "Renk kopyalandı"

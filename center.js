@@ -181,10 +181,17 @@ export class NotificationCenter {
         this._syncWeek();
         const all = NotificationCenter.notifications();
         const rows = all.slice(0, MAX_ROWS);
-        // Nothing new: keep the cards (and any animation still running on them).
-        if (!animate && this._shownList && rows.length === this._shownList.length &&
-            rows.every((n, i) => n === this._shownList[i]))
+        // Nothing new: keep the cards (and any animation still running on them). Opening with the
+        // same list only replays the entrance on the cards already there: rebuilding them on every
+        // open cost ~70 ms of new actors and styles and made the island stutter (2026-12-02).
+        const same = this._shownList && rows.length === this._shownList.length &&
+            rows.every((n, i) => n === this._shownList[i]);
+        if (same && !animate)
             return;
+        if (same) {
+            this._list.get_children().slice(0, STAGGER_ROWS).forEach((card, i) => this._enter(card, i * STAGGER, 8));
+            return;
+        }
         this._shownList = rows;
         this._list.destroy_all_children();
         const before = this._shown ?? new Set();

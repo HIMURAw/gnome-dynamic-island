@@ -33,12 +33,11 @@ const IFACE = `
     <method name="Clear">
       <arg type="s" direction="in" name="id"/>
     </method>
-    <method name="Side">
-      <arg type="s" direction="in" name="side"/>
-    </method>
-    <method name="Focus">
-      <arg type="u" direction="in" name="minutes"/>
-      <arg type="s" direction="in" name="topic"/>
+    <method name="Control">
+      <arg type="s" direction="in" name="action"/>
+      <arg type="s" direction="in" name="args"/>
+      <arg type="b" direction="out" name="ok"/>
+      <arg type="s" direction="out" name="info"/>
     </method>
     <method name="Timer">
       <arg type="u" direction="in" name="seconds"/>
@@ -63,10 +62,11 @@ function clock(seconds) {
 
 export class Activities {
     // onChanged(): the list or a countdown changed.
-    // onSide(side): open or close a side island (side.js).
-    constructor({onChanged, onSide}) {
+    // onBench(opts), onState(): `dynada bench` and `dynada state`, development helpers.
+    constructor({onChanged, onBench, onState}) {
+        this._onBench = onBench;
+        this._onState = onState;
         this._onChanged = onChanged;
-        this._onSide = onSide;
         this._items = new Map();
         this._timerCount = 0;
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, this);
@@ -124,14 +124,24 @@ export class Activities {
             this._onChanged();
     }
 
-    // A side island from outside (the touchpad edge swipe): left, right, or toggle-left / toggle-right.
-    Side(side) {
-        this._onSide?.(side);
-    }
-
-    // The side island's focus timer from outside (work modes): minutes 0 stops it.
-    Focus(minutes, topic) {
-        this._onSide?.(minutes ? `focus:${minutes}:${topic}` : 'focus:0:');
+    // Development helpers: `dynada bench` opens and closes the island and answers frame
+    // timings; `dynada state` answers what the auto-hide thinks. args is JSON.
+    async ControlAsync([action, args], invocation) {
+        const reply = (ok, info = '') => invocation.return_value(new GLib.Variant('(bs)', [ok, info]));
+        try {
+            const a = args ? JSON.parse(args) : {};
+            switch (action) {
+            case 'bench':
+                return reply(true, JSON.stringify(await this._onBench?.(a) ?? {}));
+            case 'state':
+                return reply(true, JSON.stringify(this._onState?.() ?? {}));
+            default:
+                return reply(false, `unknown action: ${action}`);
+            }
+        } catch (e) {
+            console.error('Dynamic Island: control failed', e);
+            return reply(false, String(e));
+        }
     }
 
     Timer(seconds, label) {

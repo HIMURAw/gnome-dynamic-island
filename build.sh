@@ -10,7 +10,7 @@ UUID="dynamic-island@himuraw"
 case "${1:-locale}" in
 pot)
     xgettext --from-code=UTF-8 --language=JavaScript --add-comments=Translators \
-        --package-name="Dynamic Island" -o "po/$UUID.pot" extension.js prefs.js center.js quicksettings.js apps.js charge.js palette.js activities.js privacy.js side.js
+        --package-name="Dynamic Island" -o "po/$UUID.pot" extension.js prefs.js center.js quicksettings.js apps.js charge.js palette.js activities.js privacy.js
     for po in po/*.po; do msgmerge -q -U --backup=none "$po" "po/$UUID.pot"; done
     ;;
 locale)
@@ -24,7 +24,7 @@ locale)
     ;;
 pack)
     # The same zip either way; without GNOME's tools (in CI) it is put together by hand.
-    sources=(metadata.json stylesheet.css LICENSE icons themes schemas/*.gschema.xml)
+    sources=(metadata.json stylesheet.css LICENSE icons themes bin/ada-raf schemas/*.gschema.xml)
     for js in *.js; do [[ "$js" == eslint.config.js ]] || sources+=("$js"); done
     if command -v gnome-extensions >/dev/null; then
         extra=()

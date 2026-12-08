@@ -212,6 +212,7 @@ export class QuickSettingsAdopter {
     // the page (an empty dark panel). Its surfaces (live blur widgets, static blur background groups) go below the island's layer instead; Blur My Shell
     // only restacks one that is above the menu again, so they stay there.
     _sinkBlur() {
+        this._dropBlur();
         const ui = Main.layoutManager.uiGroup;
         let layer = this._detail;
         while (layer && layer.get_parent() !== ui)
@@ -225,11 +226,27 @@ export class QuickSettingsAdopter {
             .forEach(c => ui.set_child_below_sibling(c, layer));
     }
 
+    // Blur My Shell (v77) anchors a menu's surface to the layer the menu sat in when it was first
+    // blurred and puts it back under that anchor at every update, so on the island's page the
+    // surface came back over the island and hid the menu (a black panel, 2026-11-07). Its surfaces
+    // for anything on the page are dropped; Blur My Shell builds new ones anchored where the menu is now.
+    _dropBlur() {
+        const popup = global.blur_my_shell?._popup;
+        if (!popup?.surfaces || typeof popup.destroy_blur !== 'function')
+            return;
+        for (const target of [...popup.surfaces.keys()]) {
+            if (this._detail.contains(target))
+                popup.destroy_blur(target);
+        }
+    }
+
     _fromDetail(record) {
         const actor = record.menu?.actor;
         if (!actor || actor.get_parent() !== this._detail || !record.layer)
             return;
         const visible = actor.visible;
+        // Anchored to the island's page, its surface would not follow it back.
+        this._dropBlur();
         this._detail.remove_child(actor);
         record.layer.add_child(actor);
         actor.visible = visible;

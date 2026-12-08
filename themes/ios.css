@@ -1,0 +1,709 @@
+/* iOS 27 (Liquid Glass): on top of cam.css. The lens shader (glass.js LiquidLens) does the
+   dimming, vibrancy and the specular rim, so the tint is almost clear and the CSS frame is off. */
+.dynada-glass-tint {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.05);
+  background-gradient-end: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+}
+
+/* The lens draws the bright rim itself; the CSS frame stays only as a faint outline. */
+.dynada-island,
+.dynada-bubble {
+  color: #ffffff;
+  -glass-frame-color: rgba(255, 255, 255, 0.04);
+}
+
+.dynada-bubble:playing {
+  -glass-frame-color: rgba(10, 132, 255, 0.6);
+}
+
+/* iOS type and shape: Inter (SF Pro is not licensed for Linux), large card corners when open. */
+.dynada-island,
+.dynada-bubble {
+  font-family: Inter, sans-serif;
+}
+
+/* ---------- Control center (iOS 27) ----------
+   Modules are small glass tiles: a lighter frost, a hairline and a top light; toggles are big
+   circles that fill with the system colour; sliders are thick bars filled in white. */
+.dynada-card,
+.dynada-cc-tiles > .quick-toggle.button,
+.dynada-cc-tiles > .quick-toggle.button:checked,
+.dynada-cc-tiles > .quick-toggle-has-menu,
+.dynada-cc-tiles > .quick-toggle-has-menu:checked,
+.dynada-cc-extra > .quick-toggle.button,
+.dynada-cc-extra > .quick-toggle.button:checked,
+.dynada-cc-extra > .quick-toggle-has-menu,
+.dynada-cc-extra > .quick-toggle-has-menu:checked,
+.dynada-expanded .quick-slider {
+  background-gradient-direction: vertical !important;
+  background-gradient-start: rgba(255, 255, 255, 0.14) !important;
+  background-gradient-end: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  border-radius: 24px !important;
+}
+
+.dynada-cc-tiles > .quick-toggle.button:hover,
+.dynada-cc-tiles > .quick-toggle.button:checked:hover,
+.dynada-cc-tiles > .quick-toggle-has-menu:hover,
+.dynada-cc-tiles > .quick-toggle-has-menu:checked:hover,
+.dynada-cc-extra > .quick-toggle.button:hover,
+.dynada-cc-extra > .quick-toggle-has-menu:hover {
+  background-gradient-start: rgba(255, 255, 255, 0.2) !important;
+  background-gradient-end: rgba(255, 255, 255, 0.11) !important;
+}
+
+.dynada-expanded .quick-toggle .quick-toggle-icon,
+.dynada-expanded .quick-toggle-has-menu .quick-toggle .quick-toggle-icon {
+  icon-size: 18px !important;
+  padding: 12px !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.dynada-expanded .quick-toggle:checked .quick-toggle-icon,
+.dynada-expanded .quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon {
+  color: #ffffff !important;
+  background-color: #0a84ff !important;
+}
+
+.dynada-expanded .quick-toggle .quick-toggle-title {
+  font-weight: 600;
+}
+
+.dynada-expanded .quick-slider {
+  padding: 6px 6px 6px 12px !important;
+}
+
+.dynada-expanded .quick-slider .slider {
+  height: 28px;
+  -barlevel-height: 28px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.12);
+  -barlevel-active-background-color: rgba(255, 255, 255, 0.78);
+}
+
+/* Slider pills (roundcc.js SliderPill, Umut 2026-12-08: "make brightness and volume nicer"):
+   one wide glass pill each, the fill grows from the left in soft white, the icon sits inside and
+   turns dark once the fill is under it. */
+.dynada-cc-sliders {
+  spacing: 10px;
+}
+
+.dynada-sp {
+  height: 50px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition-duration: 160ms;
+}
+
+.dynada-sp:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.dynada-sp:focus {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dynada-sp-fill {
+  border-radius: 999px;
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(255, 255, 255, 0.78);
+  background-gradient-end: rgba(255, 255, 255, 0.92);
+}
+
+.dynada-sp:active .dynada-sp-fill {
+  background-gradient-start: rgba(255, 255, 255, 0.86);
+  background-gradient-end: #ffffff;
+}
+
+.dynada-sp-icon-button {
+  margin-left: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+}
+
+.dynada-sp-icon {
+  icon-size: 18px;
+  color: #ffffff;
+}
+
+.dynada-sp:filled .dynada-sp-icon {
+  color: rgba(20, 20, 24, 0.85);
+}
+
+/* Round buttons (roundcc.js, Umut 2026-12-07): iOS Control Center. A glass circle per toggle,
+   blue when on, its short name under it; a long press or right click opens its menu. */
+.dynada-cc-round {
+  padding: 8px 4px;
+}
+
+.dynada-rt {
+  border-radius: 22px;
+  transition-duration: 160ms;
+}
+
+.dynada-rt-small .dynada-rt-text {
+  padding-top: 6px;
+}
+
+.dynada-rt-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition-duration: 160ms;
+}
+
+.dynada-rt:hover .dynada-rt-circle {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dynada-rt:checked .dynada-rt-circle {
+  background-color: #0a84ff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-rt:checked:hover .dynada-rt-circle {
+  background-color: #2a95ff;
+}
+
+.dynada-rt:focus .dynada-rt-circle {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.dynada-rt-icon {
+  icon-size: 21px;
+  color: #ffffff;
+}
+
+.dynada-rt-label {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dynada-rt-sub {
+  font-size: 8.5pt;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Wide and large: the tile itself is a glass card, the circle a little smaller inside it. */
+.dynada-rt-wide,
+.dynada-rt-large {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dynada-rt-wide:hover,
+.dynada-rt-large:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-rt-wide {
+  padding: 0 14px 0 12px;
+}
+
+.dynada-rt-wide .dynada-rt-text {
+  padding-left: 12px;
+}
+
+.dynada-rt-large {
+  border-radius: 26px;
+  padding: 14px;
+}
+
+.dynada-rt-wide .dynada-rt-circle,
+.dynada-rt-large .dynada-rt-circle {
+  width: 46px;
+  height: 46px;
+}
+
+.dynada-rt-wide .dynada-rt-label,
+.dynada-rt-large .dynada-rt-label {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dynada-rt-large .dynada-rt-label {
+  font-size: 11.5pt;
+}
+
+/* Edit mode (ccgrid.js): every control gets a faint outline, a corner badge (− hide, + show
+   again), hidden ones wait dimmed at the end; the control a drag would group with lights up. */
+.dynada-cc-editing .dynada-rt {
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.dynada-rt:drop {
+  background-color: rgba(10, 132, 255, 0.28);
+  border: 1px solid rgba(10, 132, 255, 0.75);
+}
+
+.dynada-rt-badge {
+  icon-size: 12px;
+  padding: 4px;
+  border-radius: 999px;
+  color: #1c1c1e;
+  background-color: rgba(235, 235, 245, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.dynada-cc-edit-hint {
+  font-size: 8.5pt;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 2px 0 4px;
+}
+
+.dynada-cc-system .dynada-cc-edit:checked {
+  background-color: #0a84ff !important;
+  color: #ffffff;
+}
+
+/* Folders (ccgrid.js): a glass circle holding up to four small icons; its page on the detail view. */
+.dynada-folder-icons {
+  spacing-rows: 3px;
+  spacing-columns: 3px;
+}
+
+.dynada-folder-icon {
+  icon-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dynada-folder-icon-on {
+  color: #4aa8ff;
+}
+
+.dynada-rt-large .dynada-folder-icon {
+  icon-size: 15px;
+}
+
+.dynada-folder-page {
+  spacing: 14px;
+}
+
+.dynada-folder-title {
+  font-size: 15pt;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 0 4px;
+}
+
+/* What is playing, beside the connectivity buttons. */
+.dynada-mc {
+  padding: 14px 14px 10px 14px;
+  spacing: 2px;
+}
+
+.dynada-mc-head {
+  spacing: 10px;
+  padding-bottom: 8px;
+}
+
+.dynada-mc-art-button {
+  border-radius: 10px;
+}
+
+.dynada-mc-art-empty {
+  padding: 8px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-mc-art-empty .dynada-mc-art {
+  icon-size: 24px;
+}
+
+.dynada-mc-app {
+  font-size: 9pt;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dynada-mc-title {
+  font-size: 11.5pt;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dynada-mc-artist {
+  font-size: 10pt;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.dynada-mc:empty .dynada-mc-title {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dynada-mc-controls {
+  spacing: 12px;
+  padding-top: 8px;
+}
+
+.dynada-mc-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  transition-duration: 140ms;
+}
+
+.dynada-mc-button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.dynada-mc-play {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.dynada-mc-icon {
+  icon-size: 18px;
+  color: #ffffff;
+}
+
+.dynada-cc-system .icon-button {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  padding: 13px !important;
+}
+
+.dynada-header .dynada-big-time {
+  font-weight: 700;
+}
+
+/* ---------- Drop island (Umut's web sketch, 2026-11-27), everything 1.15x ---------- */
+.dynada-compact {
+  padding: 0 23px;
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.dynada-compact-row {
+  spacing: 16px;
+}
+
+.dynada-compact-date {
+  color: rgba(255, 255, 255, 0.58);
+  font-weight: 500;
+}
+
+.dynada-battery-icon {
+  icon-size: 18px;
+}
+
+/* The bell, music and phone: plain icons over the wings, no glass, a soft shadow to read on any
+   wallpaper. */
+.dynada-wing .dynada-bubble-button,
+.dynada-wing .dynada-bubble-button:hover,
+.dynada-wing .dynada-bubble-button:active {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.dynada-wing StIcon {
+  color: #ffffff;
+  icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* State row in the pill: Wi-Fi, Bluetooth, Caffeine, Do Not Disturb, VPN, phone; off = dim. */
+.dynada-status {
+  spacing: 12px;
+}
+
+.dynada-status-button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.dynada-status-icon {
+  icon-size: 17px;
+  color: #ffffff;
+}
+
+.dynada-status-button:off .dynada-status-icon {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.dynada-status-cup {
+  color: #ffd60a;
+}
+
+.dynada-status-moon {
+  color: #bf5af2;
+}
+
+.dynada-status-vpn {
+  color: #64d2ff;
+}
+
+.dynada-status-phone {
+  spacing: 3px;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.dynada-status-dots {
+  spacing: 4px;
+}
+
+.dynada-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+}
+
+.dynada-dot-mic {
+  background-color: #ff9f0a;
+}
+
+.dynada-dot-cam {
+  background-color: #30d158;
+}
+
+.dynada-dot-rec {
+  background-color: #ff453a;
+}
+
+.dynada-battery.dynada-low {
+  color: #ff453a;
+}
+
+.dynada-battery.dynada-charging {
+  color: #30d158;
+}
+
+.dynada-badge-count {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background-color: #ff453a;
+  color: #ffffff;
+  font-size: 8pt;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dynada-music-wave {
+  spacing: 3px;
+}
+
+.dynada-music-wave .dynada-wave-bar {
+  background-color: #ff7a45;
+  border-radius: 2px;
+}
+
+/* Phone (GSConnect): a header and a grid of what the phone can do. */
+.dynada-phone-head {
+  spacing: 14px;
+  padding-bottom: 14px;
+}
+
+.dynada-phone-device {
+  icon-size: 26px;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-phone-title {
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.dynada-phone-state {
+  font-size: 10pt;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dynada-phone-tile {
+  border-radius: 18px;
+  padding: 10px 4px;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.14);
+  background-gradient-end: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition-duration: 160ms;
+}
+
+.dynada-phone-tile:hover {
+  background-gradient-start: rgba(255, 255, 255, 0.22);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-phone-tile:active {
+  background-gradient-direction: none;
+  background-color: #0a84ff;
+}
+
+.dynada-phone-tile:insensitive {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.dynada-phone-tile-icon {
+  icon-size: 22px;
+  padding-bottom: 6px;
+}
+
+.dynada-phone-tile-label {
+  font-size: 9pt;
+  text-align: center;
+}
+
+/* Plugged in: a battery filling in green, "Charging" and the level. */
+.dynada-charge-row {
+  padding: 4px 6px;
+  spacing: 10px;
+}
+
+.dynada-charge-battery {
+  width: 60px;
+  height: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.dynada-charge-fill {
+  border-radius: 5px;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #1fb24a;
+  background-gradient-end: #7dff9a;
+  box-shadow: 0 0 12px rgba(48, 209, 88, 0.7);
+}
+
+.dynada-charge-bolt {
+  icon-size: 16px;
+  color: #ffffff;
+}
+
+.dynada-charge-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.dynada-charge-pct {
+  font-size: 19pt;
+  font-weight: 700;
+  color: #30d158;
+}
+
+/* Resting on the island: the next event and the weather. */
+.dynada-peek {
+  spacing: 8px;
+}
+
+.dynada-peek-event {
+  spacing: 10px;
+}
+
+.dynada-peek-bar {
+  width: 4px;
+  border-radius: 2px;
+  background-color: #0a84ff;
+}
+
+.dynada-peek-title {
+  font-weight: 600;
+}
+
+.dynada-peek-muted {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 10.5pt;
+}
+
+/* Moments: copied, headphones. */
+.dynada-moment-row {
+  spacing: 10px;
+  padding: 2px 4px;
+}
+
+.dynada-moment-icon {
+  icon-size: 18px;
+  color: #64d2ff;
+}
+
+.dynada-moment-title {
+  font-weight: 600;
+}
+
+.dynada-moment-text {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+/* The screenshot preview under the island. */
+.dynada-shot {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.dynada-shelf-count {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #ffffff;
+  padding-left: 2px;
+}
+
+/* The pill's battery: a green percentage (red when low), a bolt while charging. */
+.dynada-compact .dynada-battery {
+  color: #30d158;
+  spacing: 4px;
+}
+
+.dynada-compact .dynada-battery.dynada-low {
+  color: #ff453a;
+}
+
+.dynada-compact .dynada-battery-icon {
+  icon-size: 14px;
+}
+
+/* The island's own glass: darker and smokier than the dock and widgets, as in Umut's sketch
+   (what is behind darkened 30 %, then 35 % towards a dark grey). */
+.dynada-island {
+  -liquid-dim: 0.16;
+  -liquid-frost: 0.12;
+  /* Soft rim (Umut, 2026-12-07: the white edge was too much): the bend stays, the light is low. */
+  -liquid-sheen: 0.15;
+  -liquid-rim: 0.22;
+  /* The pill's bottom edge curves gently instead of running flat (Umut, 2026-12-08). */
+  -liquid-belly: 5;
+}
+
+/* A notification dripping out of the island: roomier, a bigger app tile (the sketch). */
+.dynada-notification {
+  padding: 22px 26px 22px 22px;
+}
+
+.dynada-notification-row {
+  spacing: 16px;
+}
+
+.dynada-notification-icon-bin {
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dynada-notification-app {
+  font-size: 9.5pt;
+}
+
+.dynada-notification-title {
+  font-size: 12pt;
+}
+
+.dynada-notification-body {
+  font-size: 11pt;
+}

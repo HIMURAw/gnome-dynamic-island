@@ -1,6 +1,7 @@
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -21,7 +22,50 @@ const CONFLICTS = {
         _('Blur my Shell: turn off its panel blur, or a strip can stay at the top of the screen.'),
 };
 
+// The colour theme's file, shared by every glass extension (theme.js reads it).
+const THEME_FILE = GLib.build_filenamev([GLib.get_user_config_dir(), 'tema', 'current.json']);
+
+function readTheme() {
+    try {
+        return JSON.parse(new TextDecoder().decode(GLib.file_get_contents(THEME_FILE)[1]));
+    } catch {
+        return {name: 'mor'};
+    }
+}
+
 export default class DynamicIslandPreferences extends ExtensionPreferences {
+    // iOS 27's Liquid Glass setting, "More Clear <-> More Tinted": one value for every glass
+    // extension, so it lives in the theme file, not in this extension's settings. Only the
+    // iOS theme reads it.
+    _tintRow() {
+        const row = new Adw.ActionRow({
+            title: _('Liquid Glass'),
+            subtitle: _('More clear ↔ more tinted (iOS theme)'),
+        });
+        const scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 1, 0.05);
+        scale.set_size_request(200, -1);
+        scale.set_valign(Gtk.Align.CENTER);
+        scale.set_draw_value(false);
+        scale.add_mark(0.5, Gtk.PositionType.BOTTOM, null);
+        const theme = readTheme();
+        scale.set_value(Number.isFinite(theme.tint) ? theme.tint : 0.5);
+        row.set_sensitive(theme.name === 'ios');
+        let timer = 0;
+        scale.connect('value-changed', () => {
+            if (timer)
+                GLib.source_remove(timer);
+            // Every write restyles the whole shell: write once the slider rests.
+            timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 250, () => {
+                timer = 0;
+                const next = {...readTheme(), tint: Math.round(scale.get_value() * 100) / 100};
+                GLib.file_set_contents(THEME_FILE, `${JSON.stringify(next)}\n`);
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        row.add_suffix(scale);
+        return row;
+    }
+
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         window.set_default_size(560, 720);
@@ -63,6 +107,7 @@ export default class DynamicIslandPreferences extends ExtensionPreferences {
         page.add(appearance);
         appearance.add(switchRow('blur', _('Frosted glass'),
             _('Turn off for a plain dark island on slower graphics')));
+        appearance.add(this._tintRow());
 
         const width = new Adw.SpinRow({
             title: _('Width of the open island'),
@@ -97,8 +142,6 @@ export default class DynamicIslandPreferences extends ExtensionPreferences {
             _('The bell on the left')));
         parts.add(switchRow('show-media-bubble', _('Now playing'),
             _('The bubble on the right')));
-        parts.add(switchRow('side-islands', _('Side islands'),
-            _('Push the pointer against the left or right edge: the launcher and focus on the left, tools on the right')));
         parts.add(switchRow('show-privacy-bubble', _('Microphone and camera'),
             _('Shows while they are in use; the microphone turns green while you talk')));
         parts.add(switchRow('show-connectivity', _('Connectivity'),

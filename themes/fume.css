@@ -1,4 +1,4 @@
-/* fume (Smoke): the glassy dashboard Umut liked (2026-11-01). Appended (not recoloured) when the
+/* fume (Smoke): a smoky, glassy dashboard look. Appended (not recoloured) when the
    colour theme is fume; rounded like cam. Dark smoked glass, darker at the top and clearing toward
    the bottom, a warm hairline, white for what is chosen, amber for the one call to action.
    Generated from cam.css by colour mapping, then tuned; the motion lives in motion.js. */
@@ -17,8 +17,7 @@
 }
 
 .dynada-island,
-.dynada-bubble,
-.dynada-command {
+.dynada-bubble {
   color: #f6f1ea;
   -glass-frame-color: rgba(255, 240, 225, 0.1);
 }
@@ -28,8 +27,7 @@
 }
 
 /* Cards and tiles: a lighter frost with a top highlight */
-.dynada-card,
-.dynada-side-card {
+.dynada-card {
   background-color: rgba(255, 245, 235, 0.05);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
@@ -151,94 +149,4 @@
 .popup-menu .dynada-glass-menu .message:hover,
 .popup-menu .dynada-glass-menu .message:focus {
   background-color: rgb(60, 50, 42);
-}
-
-/* Chat */
-.dynada-chat-bubble {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.dynada-chat-bubble.dynada-chat-mine {
-  background-color: rgba(242, 162, 92, 0.28);
-}
-
-.dynada-chat-send {
-  color: #2a1708;
-  background-color: #f2a25c;
-}
-
-.dynada-chat-send:hover {
-  background-color: #f6b77c;
-}
-
-/* Side islands */
-.dynada-side-search {
-  border-radius: 999px;
-  background-color: rgba(255, 245, 235, 0.05);
-  border: 1px solid rgba(255, 240, 225, 0.1);
-}
-
-.dynada-side-row-item:hover,
-.dynada-side-app:hover,
-.dynada-side-process:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.dynada-side-link,
-.dynada-side-status,
-.dynada-side-timer:running,
-.dynada-side-calc-result {
-  color: #f2a25c;
-}
-
-.dynada-side-app-dot,
-.dynada-side-bar {
-  background-color: #f2a25c;
-}
-
-.dynada-side-go:checked {
-  color: #2a1708;
-  background-color: #f2a25c;
-}
-
-.dynada-side-chip:checked {
-  color: #f6f1ea;
-  background-color: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.dynada-side-ask {
-  background-gradient-start: rgba(255, 255, 255, 0.12);
-  background-gradient-end: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 240, 225, 0.1);
-}
-
-.dynada-side-send {
-  color: #2a1708;
-  background-color: #f2a25c;
-}
-
-.dynada-side-send:hover {
-  background-color: #f6b77c;
-}
-
-.dynada-side-toggle {
-  border-radius: 14px;
-}
-
-.dynada-side-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.dynada-side-toggle:checked {
-  color: #2a1708;
-  background-color: #f2a25c;
-}
-
-.dynada-side-toggle:checked:hover {
-  background-color: #f6b77c;
-}
-
-.dynada-side-toggle:checked .dynada-side-toggle-state {
-  color: rgba(42, 23, 8, 0.7);
 }

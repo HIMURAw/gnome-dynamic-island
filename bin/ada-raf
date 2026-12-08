@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""The island's file shelf (ios theme): a small transparent window the extension places inside the
+open island while something is dragged, or while the shelf is opened from its wing icon.
+
+Drop files on it to keep them; drag one out to drop it somewhere else (it leaves the shelf);
+the x removes it. GNOME Shell cannot take file drops from apps itself on Wayland, so a real
+client window does it; it only runs while the shelf is open.
+
+The items are kept in ~/.cache/dynamic-island/shelf.json (a list of file URIs), which the
+extension watches for the count.
+
+Usage: ada-raf WIDTH HEIGHT
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gdk", "4.0")
+from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
+try:
+    gi.require_version("GLibUnix", "2.0")
+    from gi.repository import GLibUnix  # noqa: E402
+    signal_add = GLibUnix.signal_add
+except (ValueError, ImportError):
+    signal_add = GLib.unix_signal_add
+
+STORE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "dynamic-island" / "shelf.json"
+
+CSS = b"""
+window, window.background, window > *, .shelf, flowbox, flowboxchild { background: transparent; box-shadow: none; }
+.shelf { padding: 6px 4px; }
+.chip {
+  border-radius: 16px; padding: 8px 6px 6px; min-width: 84px;
+  background: rgba(255, 255, 255, 0.10); color: white;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.18); }
+.chip label { font-size: 11px; }
+.chip .x {
+  min-width: 18px; min-height: 18px; padding: 0; border-radius: 99px;
+  background: rgba(60, 60, 66, 0.95); color: white; font-size: 10px;
+}
+.hint {
+  border-radius: 16px; border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.7); padding: 18px;
+}
+.hint.over { border-color: #0a84ff; color: white; background: rgba(10, 132, 255, 0.15); }
+"""
+
+
+def say(word):
+    print(word, flush=True)
+
+
+def load():
+    try:
+        uris = json.loads(STORE.read_text())
+        return [u for u in uris if isinstance(u, str) and Gio.File.new_for_uri(u).query_exists(None)]
+    except (OSError, ValueError):
+        return []
+
+
+def save(uris):
+    STORE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STORE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(uris))
+    tmp.replace(STORE)
+
+
+class Shelf(Gtk.ApplicationWindow):
+    def __init__(self, app, width, height):
+        super().__init__(application=app, title="ada-raf", decorated=False, resizable=False)
+        self.set_default_size(width, height)
+        self.uris = load()
+        self.box = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=12,
+                               column_spacing=10, row_spacing=10, homogeneous=False)
+        self.box.add_css_class("shelf")
+        self.hint = Gtk.Label(label="Drop files here")
+        self.hint.add_css_class("hint")
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        outer.append(self.hint)
+        outer.append(self.box)
+        self.set_child(outer)
+
+        drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        drop.connect("drop", self.on_drop)
+        drop.connect("enter", lambda *_: (self.hint.add_css_class("over"), Gdk.DragAction.COPY)[1])
+        drop.connect("leave", lambda *_: self.hint.remove_css_class("over"))
+        self.add_controller(drop)
+        # The island closes the shelf when the pointer leaves it (it cannot see the pointer here).
+        motion = Gtk.EventControllerMotion()
+        motion.connect("enter", lambda *_: say("enter"))
+        motion.connect("leave", lambda *_: say("leave"))
+        self.add_controller(motion)
+        drop.connect("enter", lambda *_: say("enter") or Gdk.DragAction.COPY)
+        self.refresh()
+
+    def on_drop(self, _target, value, _x, _y):
+        self.hint.remove_css_class("over")
+        for f in value.get_files():
+            uri = f.get_uri()
+            if uri not in self.uris:
+                self.uris.append(uri)
+        save(self.uris)
+        self.refresh()
+        return True
+
+    def remove(self, uri):
+        if uri in self.uris:
+            self.uris.remove(uri)
+            save(self.uris)
+            self.refresh()
+
+    def refresh(self):
+        while (child := self.box.get_first_child()) is not None:
+            self.box.remove(child)
+        for uri in self.uris:
+            self.box.append(self.chip(uri))
+        self.hint.set_visible(not self.uris)
+        self.box.set_visible(bool(self.uris))
+
+    def chip(self, uri):
+        f = Gio.File.new_for_uri(uri)
+        info = f.query_info("standard::icon,standard::display-name", Gio.FileQueryInfoFlags.NONE, None)
+        col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        col.add_css_class("chip")
+        top = Gtk.Overlay()
+        icon = Gtk.Image.new_from_gicon(info.get_icon())
+        icon.set_pixel_size(36)
+        top.set_child(icon)
+        x = Gtk.Button(label="✕", halign=Gtk.Align.END, valign=Gtk.Align.START)
+        x.add_css_class("x")
+        x.connect("clicked", lambda *_: self.remove(uri))
+        top.add_overlay(x)
+        col.append(top)
+        name = Gtk.Label(label=info.get_display_name(), max_width_chars=10,
+                         ellipsize=3)  # Pango.EllipsizeMode.END
+        col.append(name)
+        # Drag it out: the file goes where it is dropped and leaves the shelf.
+        source = Gtk.DragSource(actions=Gdk.DragAction.COPY | Gdk.DragAction.MOVE)
+        source.connect("prepare", lambda *_: Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list([f])))
+        cancelled = {"v": False}
+        source.connect("drag-begin", lambda *_: cancelled.update(v=False))
+        source.connect("drag-cancel", lambda *_: (cancelled.update(v=True), False)[1])
+        source.connect("drag-end", lambda *_: None if cancelled["v"] else self.remove(uri))
+        col.add_controller(source)
+        return col
+
+
+def main():
+    width, height = (int(a) for a in sys.argv[1:3]) if len(sys.argv) >= 3 else (480, 120)
+    app = Gtk.Application(application_id="io.github.himuraw.AdaRaf", flags=Gio.ApplicationFlags.NON_UNIQUE)
+    provider = Gtk.CssProvider()
+    provider.load_from_data(CSS)
+
+    def activate(app):
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_USER + 100)  # over the theme's user CSS
+        Shelf(app, width, height).present()
+    app.connect("activate", activate)
+    # The extension ends it with SIGTERM when the shelf closes.
+    signal_add(GLib.PRIORITY_DEFAULT, 15, lambda: (app.quit(), False)[1])
+    app.run([])
+
+
+if __name__ == "__main__":
+    main()

@@ -62,6 +62,11 @@
       <default>true</default>
       <summary>Toggle tiles</summary>
     </key>
+    <key name="cc-layout" type="s">
+      <default>''</default>
+      <summary>Control center layout (iOS theme)</summary>
+      <description>JSON: the order and size of the control center's tiles, its folders and hidden tiles. Edited from the island's edit mode.</description>
+    </key>
     <key name="show-tray" type="b">
       <default>true</default>
       <summary>Other extensions' icons</summary>
@@ -82,22 +87,6 @@
     <key name="inbox-folder" type="s">
       <default>''</default>
       <summary>Where quick notes are saved: a path, or a folder inside the notes folder (empty: the notes folder)</summary>
-    </key>
-    <key name="side-islands" type="b">
-      <default>true</default>
-      <summary>Side islands: push the pointer against the left or right screen edge to open them</summary>
-    </key>
-    <key name="side-edge-skip" type="as">
-      <default>[]</default>
-      <summary>Apps whose focused window owns a screen edge (app id, or "id:left" / "id:right"): pushing that edge does not open a side island</summary>
-    </key>
-    <key name="agenda-file" type="s">
-      <default>''</default>
-      <summary>Plain text file whose first lines the left side island shows as "Coming up" (a path, or a file inside the notes folder; empty: hidden)</summary>
-    </key>
-    <key name="focus-log" type="s">
-      <default>''</default>
-      <summary>CSV where finished focus sessions are logged (a path, or a file inside the notes folder; empty: the extension's data folder)</summary>
     </key>
     <key name="show-privacy-bubble" type="b">
       <default>true</default>
