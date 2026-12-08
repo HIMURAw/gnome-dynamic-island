@@ -18,7 +18,7 @@ const BLUR_RADIUS = 18;
 // chrome) at most every FALLBACK ms.
 // Until 2026-12-05 every extension painted both whole screens (3840x1200 px and more) on its own
 // clock: the desktop hitched several times a second and the picture behind the glass jumped
-// (Umut: "cam efekti tam çalışmıyor, arkaplanı kasıyor gibi"). The first fix captured on any
+// (the glass effect looked broken and the background stuttered). The first fix captured on any
 // redraw of the screen; then the island's own animation frames counted as changes and it captured
 // 20 times a second while it morphed: p90 frames 30-75 ms (2026-12-06, end-to-end test).
 const REFRESH = 33;
@@ -38,7 +38,7 @@ export function setBlurEnabled(enabled) {
 
 // GJS turns whole numbers into int GValues, which float uniforms ignore.
 const asFloat = v => (Number.isInteger(v) ? v + 1e-4 : v);
-// Corners cut at 45 degrees, this many px (Umut: "ilk baştaki gibi altıgene benzeyen", 2026-10-13);
+// Corners cut at 45 degrees, this many px, so the glass reads almost as a hexagon;
 // the frame runs along the cut too.
 const CHAMFER = 7;
 // Round themes (cam, the Cam Panel look): true rounded corners at the caller's radius, a brighter
@@ -75,8 +75,8 @@ float sdf(vec2 p, vec2 half_size, float r) {
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
-// ios theme, attached glass: the shape hangs from the top edge of the screen like a drop (Umut's
-// approved web sketch, 2026-11-27). A rounded box hanging from the edge, joined to it by an
+// ios theme, attached glass: the shape hangs from the top edge of the screen like a drop (after
+// the web sketch of 2026-11-27). A rounded box hanging from the edge, joined to it by an
 // exponential smooth union, smooth everywhere with no kinks; beside the body the box's distance is
 // divided by along, which stretches the fillet sideways only. flare is the union's k (px); the
 // actor is 3.5 * k * along wider on each side than the body.
@@ -260,8 +260,8 @@ float sdf(vec2 p, vec2 half_size, float r) {
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
-// ios theme, attached glass: the shape hangs from the top edge of the screen like a drop (Umut's
-// approved web sketch, 2026-11-27). A rounded box hanging from the edge, joined to it by an
+// ios theme, attached glass: the shape hangs from the top edge of the screen like a drop (after
+// the web sketch of 2026-11-27). A rounded box hanging from the edge, joined to it by an
 // exponential smooth union, smooth everywhere with no kinks; beside the body the box's distance is
 // divided by along, which stretches the fillet sideways only. flare is the union's k (px); the
 // actor is 3.5 * k * along wider on each side than the body.
@@ -609,8 +609,8 @@ function themeFrame(actor) {
 // Every glass used to hold a live Clutter.Clone of what is behind it and a custom
 // effect suppressed the clone's repaints to save re-blurring. Clearing the dirty
 // flag made the compositor now and then paint the clone unmasked for one frame:
-// with a video wallpaper that showed as a purple flash around the island (Umut's
-// recording, 2026-10-13). Now one snapshot of the scene (a finished frame, the
+// with a video wallpaper that showed as a purple flash around the island (seen in
+// a screen recording, 2026-10-13). Now one snapshot of the scene (a finished frame, the
 // cursor left out) is taken for all glasses at most every REFRESH ms and each
 // backdrop just shows and blurs that texture: between snapshots nothing behind a
 // glass changes, and a finished frame cannot be caught mid-paint.
@@ -623,7 +623,7 @@ export const snapshotExclude = new Set();
 function takeSnapshot() {
     // Not before the session has drawn its first frame: painting the stage to a
     // texture during start-up left the whole desktop unpainted on some logins
-    // (Umut, 2026-10-14: "oturumu açtım, ekranda hiçbir şey görünmüyor").
+    // (a black screen after login, 2026-10-14).
     if (Main.layoutManager._startingUp)
         return;
     snapshot.at = GLib.get_monotonic_time() / 1000;
@@ -640,7 +640,7 @@ function takeSnapshot() {
             try {
                 // The paint-only override, not .opacity: setting opacity cancels a running
                 // opacity animation, so every snapshot cut the side islands' and the dock's
-                // fades short (Umut, 2026-10-26: "kapanırken yok oluyor").
+                // fades short (windows vanished instead of fading out, 2026-10-26).
                 if (actor && actor.opacity !== 0 && actor.get_opacity_override() !== 0) {
                     blanked.push([actor, actor.get_opacity_override()]);
                     actor.set_opacity_override(0);
@@ -689,7 +689,8 @@ function takeSnapshot() {
             const y = Math.max(m.y, Math.floor(gy - PAD));
             const width = Math.min(m.x + m.width, Math.ceil(gx + gw + PAD)) - x;
             const height = Math.min(m.y + m.height, Math.ceil(gy + gh + PAD)) - y;
-            if (width < 1 || height < 1)
+            // Written this way round so a glass not placed yet (NaN position) is skipped too.
+            if (!(width >= 1 && height >= 1))
                 continue;
             const rect = new Mtk.Rectangle({x, y, width, height});
             const scale = global.display.get_monitor_scale(m.index) || 1;
@@ -879,7 +880,7 @@ function syncSnapshots() {
 }
 
 // Holds the background snapshots while an animation runs (counted; release with the returned
-// function, once). Umut, 2026-12-02: "animasyonlar kasıyor".
+// function, once), so animations do not stutter.
 export function holdSnapshots() {
     snapshot.held = (snapshot.held ?? 0) + 1;
     let released = false;
@@ -1078,7 +1079,7 @@ class Glass extends St.Widget {
         this.backdrop = new Backdrop();
         this.add_child(this.backdrop);
         // A drop's rim refracts the sharp scene, as iOS's does (the frosted backdrop alone bent
-        // a blurred picture, and the edge read as no glass at all; Umut, 2026-12-02).
+        // a blurred picture, and the edge read as no glass at all).
         if (drop && blurEnabled) {
             this._rim = new Backdrop({sharp: true});
             this.add_child(this._rim);
@@ -1489,7 +1490,7 @@ class Glass extends St.Widget {
         const [hasClear, clear] = this.get_theme_node().lookup_double('-liquid-clear', false);
         for (const b of this._backdrops()) b.setClear(hasClear && clear > 0.5);
         // A glass may ask for its own darkness: -liquid-dim (0..1, how much of what is behind is
-        // darkened) and -liquid-frost (0..1 towards a dark grey), like the island in Umut's sketch.
+        // darkened) and -liquid-frost (0..1 towards a dark grey), like the island in the design sketch.
         const node = this.get_theme_node();
         const [hasDim, dim] = node.lookup_double('-liquid-dim', false);
         const [hasFrost, frost] = node.lookup_double('-liquid-frost', false);

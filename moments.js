@@ -5,7 +5,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-// Short moments the ios island shows (Umut's web sketch, 2026-11-27): something was copied, a
+// Short moments the ios island shows (after the web sketch of 2026-11-27): something was copied, a
 // screenshot was taken, headphones connected. All of them follow signals; nothing is polled.
 
 // ---------- Clipboard ----------

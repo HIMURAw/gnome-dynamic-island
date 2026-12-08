@@ -9,7 +9,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 
 import {RoundToggle, SIZES, addBadge, setBadge} from './roundcc.js';
 
-// The customisable part of the iOS control center (Umut, 2026-12-08: "make it adjustable like
+// The customisable part of the iOS control center (made adjustable like
 // Apple's: big or small, stack them, a stack opens like a folder"). Every quick toggle is a tile
 // (roundcc.js RoundToggle) in one of three sizes; tiles can be gathered into folders; the layout is
 // kept in the cc-layout setting as JSON:

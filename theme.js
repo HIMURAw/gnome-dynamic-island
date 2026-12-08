@@ -21,7 +21,7 @@ const THEMES = {
     cam: {hue: 220, sat: 0.75, lum: 1.0, round: true},
     gri: {hue: 0, sat: 0.0, lum: 0.85},
     // Smoke: dark smoked glass with an amber accent, things arriving out of a blur (motion.js);
-    // from the glassy dashboard Umut liked, 2026-11-01.
+    // after a glassy web dashboard we took as reference.
     fume: {hue: 28, sat: 0.95, lum: 0.9, round: true, smoke: true, blur: 1.9, brightness: 0.75},
     // iOS 27: Liquid Glass (glass.js LiquidMask: lensing at the rim, specular edge, clear glass with
     // a dimming layer), iOS system blue. Builds on cam: themes/cam.css first, then themes/ios.css.

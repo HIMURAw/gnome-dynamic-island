@@ -3,7 +3,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-// ios theme: the little row of states in the closed island, next to the date (Umut, 2026-11-27):
+// ios theme: the little row of states in the closed island, next to the date:
 // Wi-Fi, Bluetooth, Caffeine, Do Not Disturb, VPN, the phone's battery while one is connected,
 // and dots for the microphone (orange), the camera (green) and a screen recording (red).
 // Each icon mirrors one of GNOME's own quick settings toggles (already moved into the island) and

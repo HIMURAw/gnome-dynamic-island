@@ -4,6 +4,8 @@ import Shell from 'gi://Shell';
 
 import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 
+Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
+
 // Which recordings do not count as "the microphone is in use": the sound
 // settings and pavucontrol show a level meter (as GNOME's own indicator skips
 // them), and the island's own meter below.
@@ -45,6 +47,7 @@ export class PrivacyWatcher {
     }
 
     destroy() {
+        this._destroyed = true;
         this._onChanged = null;
         this._controlIds.forEach(id => this._control.disconnect(id));
         this._cameraMonitor.disconnect(this._cameraId);
@@ -84,31 +87,36 @@ export class PrivacyWatcher {
     // The laptop's own microphone, not the default: the default follows Bluetooth
     // headphones, and opening their microphone drops their music to the telephone
     // profile. The meter only draws a level.
-    _builtInSource() {
+    async _builtInSource() {
         if (this._source !== undefined)
             return this._source;
-        this._source = null;
+        let source = null;
         try {
-            const [ok, out] = GLib.spawn_command_line_sync('pactl list sources');
-            if (!ok)
-                return null;
-            const text = new TextDecoder().decode(out);
-            const found = [...text.matchAll(/Name: (alsa_input\S+)\s+Description: ([^\n]*)/g)];
+            const proc = Gio.Subprocess.new(['pactl', 'list', 'sources'],
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+            const [out] = await proc.communicate_utf8_async(null, null);
+            const found = [...(out ?? '').matchAll(/Name: (alsa_input\S+)\s+Description: ([^\n]*)/g)];
             const digital = found.find(m => /digital/i.test(m[2]) || /dmic/i.test(m[1]));
-            this._source = (digital ?? found[0])?.[1] ?? null;
+            source = (digital ?? found[0])?.[1] ?? null;
         } catch (e) {
             console.error('Dynamic Island: no microphone list', e);
         }
-        return this._source;
+        this._source = source;
+        return source;
     }
 
     // A small parec stream at 8 kHz gives the level GNOME's mixer does not.
-    _startMeter() {
-        if (this._meter)
+    async _startMeter() {
+        if (this._meter || this._starting)
+            return;
+        this._starting = true;
+        const source = await this._builtInSource();
+        this._starting = false;
+        // The microphone may have closed, or the island gone, while pactl answered.
+        if (this._meter || this.mic !== 'on' || this._destroyed)
             return;
         // pw-record with the source pinned: given only a device, PipeWire moved the stream
         // to the headphones' microphone when they reconnected (music turned to a phone call).
-        const source = this._builtInSource();
         const pwRecord = GLib.find_program_in_path('pw-record');
         const parec = GLib.find_program_in_path('parec');
         let argv;

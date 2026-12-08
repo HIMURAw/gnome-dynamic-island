@@ -83,7 +83,7 @@
   -barlevel-active-background-color: rgba(255, 255, 255, 0.78);
 }
 
-/* Slider pills (roundcc.js SliderPill, Umut 2026-12-08: "make brightness and volume nicer"):
+/* Slider pills (roundcc.js SliderPill):
    one wide glass pill each, the fill grows from the left in soft white, the icon sits inside and
    turns dark once the fill is under it. */
 .dynada-cc-sliders {
@@ -134,7 +134,7 @@
   color: rgba(20, 20, 24, 0.85);
 }
 
-/* Round buttons (roundcc.js, Umut 2026-12-07): iOS Control Center. A glass circle per toggle,
+/* Round buttons (roundcc.js): iOS Control Center. A glass circle per toggle,
    blue when on, its short name under it; a long press or right click opens its menu. */
 .dynada-cc-round {
   padding: 8px 4px;
@@ -376,7 +376,7 @@
   font-weight: 700;
 }
 
-/* ---------- Drop island (Umut's web sketch, 2026-11-27), everything 1.15x ---------- */
+/* ---------- Drop island (after the web sketch of 2026-11-27), everything 1.15x ---------- */
 .dynada-compact {
   padding: 0 23px;
   font-size: 12pt;
@@ -670,15 +670,15 @@
   icon-size: 14px;
 }
 
-/* The island's own glass: darker and smokier than the dock and widgets, as in Umut's sketch
+/* The island's own glass: darker and smokier than the dock and widgets, as in the sketch
    (what is behind darkened 30 %, then 35 % towards a dark grey). */
 .dynada-island {
   -liquid-dim: 0.16;
   -liquid-frost: 0.12;
-  /* Soft rim (Umut, 2026-12-07: the white edge was too much): the bend stays, the light is low. */
+  /* Soft rim (the white edge was too much): the bend stays, the light is low. */
   -liquid-sheen: 0.15;
   -liquid-rim: 0.22;
-  /* The pill's bottom edge curves gently instead of running flat (Umut, 2026-12-08). */
+  /* The pill's bottom edge curves gently instead of running flat. */
   -liquid-belly: 5;
 }
 

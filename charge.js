@@ -130,7 +130,11 @@ class DynadaChargeIndicator extends SystemIndicator {
     }
 
     destroy() {
-        this.quickSettingsItems.forEach(item => item.destroy());
+        // Quick Settings puts each toggle's menu in its own overlay and never takes it out again.
+        this.quickSettingsItems.forEach(item => {
+            item.menu?.destroy();
+            item.destroy();
+        });
         super.destroy();
     }
 });

@@ -1,5 +1,5 @@
 // Smoke motion: in the fume theme things arrive out of a blur and leave into one, one after
-// another, top to bottom, the way the glassy dashboard Umut liked (2026-11-01) swaps its pages.
+// another, top to bottom, the way a glassy web dashboard we took as reference swaps its pages.
 // Other themes keep their own motion: callers ask smokeOn() first.
 // Same file in Dynamic Island, Glass Dock and Glass Widgets; keep them identical.
 import Clutter from 'gi://Clutter';
@@ -50,7 +50,7 @@ export function stopSmoke(actor) {
 }
 
 // The blur radius has no transition of its own, so a timeline runs it alongside the ease.
-// Only one may drive an actor's blur (see mistakes/Çakışan Animasyonlar): a new one stops the old.
+// Only one may drive an actor's blur (two at once fought over it): a new one stops the old.
 function animateBlur(actor, to, {delay = 0, duration, mode}) {
     const from = blurNow(actor);
     stopSmoke(actor);

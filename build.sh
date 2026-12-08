@@ -36,6 +36,9 @@ pack)
         done
         gnome-extensions pack --force --podir=po \
             --schema=schemas/org.gnome.shell.extensions.dynamic-island.gschema.xml "${extra[@]}" .
+        # --extra-source drops the folder: put the shelf back at bin/ada-raf, where shelf.js runs it.
+        zip -qd "$UUID.shell-extension.zip" ada-raf
+        zip -q "$UUID.shell-extension.zip" bin/ada-raf
     else
         "$0" locale
         rm -f "$UUID.shell-extension.zip"

@@ -40,15 +40,15 @@ import {spring, stopAllSprings, stopSpring} from './spring.js';
 import {clearSmoke, conceal, easeSafe, iosOn, reveal, revealAll, smokeOn} from './motion.js';
 
 const TOP_MARGIN = 6;
-// ios theme: the island hangs from the top edge as one drop (glass.js shape()), the values Umut
+// ios theme: the island hangs from the top edge as one drop (glass.js shape()), the values the sketch
 // tuned in the web sketch (2026-11-27): fillet 25, length 3.1, corner 26, all 1.15x larger.
 const IOS_SCALE = 1.15;
-// alongMax: how far the wings stretch under the pointer (Umut: the island must not grow, only its
+// alongMax: how far the wings stretch under the pointer (the island must not grow, only its
 // joins lengthen and the glass at its edges frosts, 2026-11-27).
 const IOS_DROP = {k: 25 * 0.6 * IOS_SCALE, along: 3.1, alongMax: 4.2};
 const IOS_PILL = Math.round(40 * IOS_SCALE);
 // The bell, music and phone sit free (no glass) over the drop's wings: from the body's edge,
-// 0.42 of the wing's reach out, minus Umut's -23 px nudge.
+// 0.42 of the wing's reach out, minus a -23 px nudge.
 const IOS_WING_GAP = -23 * IOS_SCALE;
 const IOS_WING_SIZE = Math.round(48 * IOS_SCALE);
 const IOS_GLYPH = Math.round(20 * IOS_SCALE);
@@ -116,7 +116,7 @@ function styleAnchor() {
 
 // The pointer, read every `interval` ms; calls back when it moved. GNOME's PointerWatcher stops
 // polling while the session counts as idle and over a fullscreen video the edge reveal never came
-// (Umut, 2026-12-05: "tam ekrandayken mouse adanın ve dock'un üstüne gittiğimde görünür olmuyor"),
+// (in fullscreen, moving the pointer to the edge did not bring the island or the dock back),
 // so the auto-hide keeps its own clock. Only while auto-hide is on.
 function pollPointer(interval, callback) {
     let lastX = NaN;
@@ -374,7 +374,7 @@ export default class DynamicIslandExtension extends Extension {
         this._layout = new TopCenterLayout(this._topMargin, BUBBLE_GAP);
         // ios: the bell / music / phone sit over the drop's wings, not beside it.
         if (this._ios)
-            // the icons sit where Umut placed them, on the resting wing (not the stretched one)
+            // the icons sit where the sketch placed them, on the resting wing (not the stretched one)
             this._layout.wings = {room: this._flare, offset: 0.42 * dropRoom({k: IOS_DROP.k, along: IOS_DROP.along}) + IOS_WING_GAP};
         this._strip = new St.Widget({layout_manager: this._layout});
         this._stripGone = false;
@@ -422,7 +422,7 @@ export default class DynamicIslandExtension extends Extension {
             this._island.add_child(view);
             // ios: the island's box is bigger than its shape while it morphs (and until the jelly
             // settles); the content stays at the top of the shape instead of the middle of the
-            // box (the text came in late, then jumped, Umut 2026-12-02).
+            // box (the text came in late, then jumped).
             if (this._ios)
                 view.y_align = Clutter.ActorAlign.START;
         }
@@ -998,7 +998,7 @@ export default class DynamicIslandExtension extends Extension {
     }
 
     _bubble() {
-        // ios: no glass of its own, a plain icon over the island's wing (Umut's sketch, 2026-11-27).
+        // ios: no glass of its own, a plain icon over the island's wing (as in the sketch).
         if (this._ios) {
             const wing = new St.Widget({
                 style_class: 'dynada-bubble dynada-wing',
@@ -1009,7 +1009,7 @@ export default class DynamicIslandExtension extends Extension {
                 height: this._pill,
             });
             wing.syncBackdrop = () => {};
-            // a little lower than the pill's middle, where Umut set it (8 px, 1.15x)
+            // a little lower than the pill's middle, where it looked centred (8 px, 1.15x)
             wing.translation_y = Math.round(8 * IOS_SCALE);
             return wing;
         }
@@ -1185,7 +1185,7 @@ export default class DynamicIslandExtension extends Extension {
     }
 
     // Plugged in: the island widens for a moment, a battery fills up in green and the rim glows
-    // green, then it draws back in (iOS's charging moment, Umut's web sketch).
+    // green, then it draws back in (iOS's charging moment, as in the sketch).
     _buildChargeView() {
         const view = this._expandedView();
         view.add_style_class_name('dynada-charge');
@@ -1423,13 +1423,13 @@ export default class DynamicIslandExtension extends Extension {
             return Clutter.EVENT_STOP;
         });
         // Under the pointer the island does not grow: its joins with the edge stretch out and the
-        // glass on its rim frosts (Umut, 2026-11-27), and both settle back when it leaves.
+        // glass on its rim frosts, and both settle back when it leaves.
         this._connect(this._island, 'notify::hover', () => this._hoverDrop(this._island.hover && !this._mode));
         // Live glass: the rim's light follows the pointer, a press lights the glass from there.
         this._island.followLight(true);
         // Login and unlock (the extension is rebuilt then): the light travels round the rim once.
         this._island.sweepLight(900);
-        // Pull it open (Umut, 2026-12-02): hold the closed island and drag down, or swipe down with
+        // Pull it open: hold the closed island and drag down, or swipe down with
         // three fingers on the touchpad. It stretches under the pointer and opens past a
         // threshold; like iOS, the left half brings the notifications, the right half the
         // controls. Three fingers up close it again.
@@ -2089,7 +2089,7 @@ export default class DynamicIslandExtension extends Extension {
             this._island.add_style_pseudo_class('expanded');
         if (this._dropHover)
             this._hoverDrop(false);
-        // ios: a click anywhere else closes it (Umut: "açıldığında bazen kapanması zor oluyor").
+        // ios: a click anywhere else closes it (it was sometimes hard to close).
         if (this._ios && !this._typing(mode) && mode !== 'shelf')
             this._watchOutside();
 
@@ -2165,7 +2165,7 @@ export default class DynamicIslandExtension extends Extension {
         });
         if (smoke) {
             // From the pill the glass opens first; from another view there is a beat of empty glass,
-            // the old page gone before the new one comes (as in the dashboard Umut liked).
+            // the old page gone before the new one comes (as in the reference dashboard).
             this._smokeIn(view, mode, iosOn() ? (previous ? 60 : 20) : previous ? 190 : 130);
             if (mode === 'controls' && iosOn())
                 this._iosModulesIn();
@@ -2335,7 +2335,7 @@ export default class DynamicIslandExtension extends Extension {
     // Moves the island to a new size ({width, height}: the actor's, drop margins included) on a
     // spring. ios: the actor takes a box big enough for the whole motion once, and the spring only
     // moves the drop's body size (shader uniforms): no texture is reallocated or blurred again per
-    // frame, which is what made the old spring stutter (Umut, 2026-12-02). Other themes: the
+    // frame, which is what made the old spring stutter. Other themes: the
     // actor's own size, as before.
     _morph({width, height}, {response, damping, onComplete}) {
         const island = this._island;
@@ -3289,7 +3289,7 @@ export default class DynamicIslandExtension extends Extension {
         else if (charging)
             suffix = '-charging';
         this._compactBatteryIcon.icon_name = `battery-level-${full ? 100 : level}${suffix}-symbolic`;
-        // ios (Umut's sketch): only the green percentage; a bolt in front while charging.
+        // ios (as in the sketch): only the green percentage; a bolt in front while charging.
         if (this._ios) {
             this._compactBatteryIcon.visible = charging;
             this._compactBatteryIcon.icon_name = 'battery-level-100-charging-symbolic';
