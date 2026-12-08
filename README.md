@@ -42,6 +42,8 @@ Your screen will show different tiles from the screenshot above: it depends on w
 
 Pick `ios` as the colour theme (see [Colour themes](#colour-themes)) and the island becomes a drop of liquid glass hanging from the top edge:
 
+<img src="screenshots/ios-control-center.webp" alt="The iOS theme's control center" width="560">
+
 - **Liquid glass:** the rim refracts and colours what is behind it, the drop casts a soft shadow, and the rim light follows the pointer. It wobbles a little as it opens and closes.
 - **Pull to open:** drag the pill down, or swipe down with three fingers. The left half opens the notifications, the right half the controls. Swipe up with three fingers to close.
 - **State row in the pill:** Wi-Fi, Bluetooth, Do Not Disturb, VPN, the microphone and camera dots, and the battery as a percentage (a bolt while charging).
@@ -241,9 +243,9 @@ gsettings --schemadir $S reset org.gnome.shell.extensions.dynamic-island blur
 
 ## Colour themes
 
-On its own, the island is violet and needs nothing else. If you use the Mor theme from [himura-desktop](https://github.com/HIMURAw/himura-desktop), its `tema-rengi` command recolours the island live: the extension reads `~/.config/tema/current.json` and swaps its stylesheet whenever the file changes. The names it knows are `turkuaz`, `yesil`, `mavi`, `mor`, `cam`, `gri`, `fume` and `ios`: `cam` gives it rounded corners and a white frost, `fume` smoked glass, and `ios` the [iOS theme](#ios-theme). A missing or unknown theme keeps the violet.
+On its own, the island is violet and needs nothing else. It follows the colour theme in `~/.config/tema/current.json`: the extension reads `~/.config/tema/current.json` and swaps its stylesheet whenever the file changes. The names it knows are `turkuaz`, `yesil`, `mavi`, `mor`, `cam`, `gri`, `fume` and `ios`: `cam` gives it rounded corners and a white frost, `fume` smoked glass, and `ios` the [iOS theme](#ios-theme). A missing or unknown theme keeps the violet.
 
-Without himura-desktop, choose a theme by writing the file yourself; the island switches at once:
+With [himura-desktop](https://github.com/HIMURAw/himura-desktop), `glass-theme ios` switches every part of the set at once. Without it, write the file yourself; the island switches at once:
 
 ```bash
 mkdir -p ~/.config/tema && echo '{"name": "ios"}' > ~/.config/tema/current.json
