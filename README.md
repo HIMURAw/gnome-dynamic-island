@@ -9,7 +9,7 @@ A GNOME Shell extension that turns the top bar into a small frosted-glass island
   <img src="screenshots/notification-center.png" alt="The notification center: this week and the notifications as cards" width="420">
 </p>
 
-**Contents:** [Features](#features) · [Requirements](#requirements) · [Install](#install) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) · [Colour themes](#colour-themes) · [Troubleshooting](#troubleshooting) · [Translating](#translating) · [Contributing](#contributing)
+**Contents:** [Features](#features) · [iOS theme](#ios-theme) · [Requirements](#requirements) · [Install](#install) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) · [Colour themes](#colour-themes) · [Troubleshooting](#troubleshooting) · [Translating](#translating) · [Contributing](#contributing)
 
 ## Features
 
@@ -37,6 +37,30 @@ GNOME's own Quick Settings items are moved into the island, so they behave exact
 <p align="center"><img src="screenshots/toggle-page.png" alt="A toggle's own page: Power Mode with its options and a Back button" width="520"></p>
 
 Your screen will show different tiles from the screenshot above: it depends on which extensions you have installed.
+
+### iOS theme
+
+Pick `ios` as the colour theme (see [Colour themes](#colour-themes)) and the island becomes a drop of liquid glass hanging from the top edge:
+
+- **Liquid glass:** the rim refracts and colours what is behind it, the drop casts a soft shadow, and the rim light follows the pointer. It wobbles a little as it opens and closes.
+- **Pull to open:** drag the pill down, or swipe down with three fingers. The left half opens the notifications, the right half the controls. Swipe up with three fingers to close.
+- **State row in the pill:** Wi-Fi, Bluetooth, Do Not Disturb, VPN, the microphone and camera dots, and the battery as a percentage (a bolt while charging).
+- **Moments:** short cards for copied text, headphones connecting with their battery level, a new screenshot, plugging in, and a low battery. Copied text that looks like a password is not shown.
+- **File shelf:** drag files onto the island to park them there, and drag them back out later.
+- **Phone:** with [GSConnect](https://github.com/GSConnect/gnome-shell-extension-gsconnect), the phone's battery and a phone panel.
+
+The control center is laid out like iOS's own:
+- connectivity as round buttons beside a now-playing card
+- volume and brightness as wide glass sliders
+- every other toggle as a round button with its name under it; a long press or right click opens its menu
+
+**Edit mode:** press the pencil at the bottom of the control center.
+- Tap a tile to cycle its size: small, wide, large.
+- Drag a tile to move it.
+- Drop one tile in the middle of another to make a folder.
+- The minus and plus badges hide and show tiles.
+
+The layout is stored in the `cc-layout` setting.
 
 ### Notifications and the notification center
 
@@ -73,8 +97,6 @@ Anything that can talk to D-Bus can do the same. The extension exports `io.githu
 | `End` | `id` (s), `message` (s), `success` (b) | Removes the activity and posts a notification: a check if `success`, a cross if not. |
 | `Clear` | `id` (s) | Removes the activity silently. |
 | `Timer` | `seconds` (u), `label` (s) | Starts a countdown. Returns its id. |
-| `Side` | `side` (s) | Opens a side island: `left`, `right`, `toggle-left` or `toggle-right`. |
-| `Focus` | `minutes` (u), `topic` (s) | Starts the left side island's focus timer. 0 minutes stops it. |
 
 ```bash
 gdbus call --session --dest org.gnome.Shell \
@@ -106,15 +128,6 @@ While an app records from the microphone or a camera is in use, a bubble appears
 ### Charge limit (ASUS laptops)
 
 On ASUS laptops running `asusd` (from [asusctl](https://asus-linux.org/)), a **Charge Limit** toggle appears among the tiles. On stops charging at 60 or 80 %, off charges to 100 %. Its menu can also charge to 100 % once (before a trip) and shows the battery health and cycle count. The toggle is hidden on other machines. The limit the toggle switches on is the `charge-limit` setting (default 80); picking 60 or 80 in the menu updates it.
-
-### Side islands
-
-Push the pointer against the left or right screen edge and a tall glass island grows out of it. Closed, they cost nothing: the edges are pressure barriers like GNOME's hot corner, so a scrollbar at the edge still works.
-
-- **Left, Launch:** app search (and a quick note), your favourite and most used apps, open windows, a focus timer (study, code or other; 25 or 50 minute sessions) that logs finished sessions to a CSV, and recent files.
-- **Right, Tools:** a calculator and unit converter, the clipboard history (kept in memory only), a colour picker, screen recording, a password generator, system figures (CPU, memory, heat, battery), the processes using the machine, and the first lines of an agenda file under "Coming up".
-
-The figures are only read while an island is open. If an app of yours uses a screen edge itself (a browser with a sidebar, say), list it in `side-edge-skip` so pushing that edge leaves it alone. Turn the side islands off with `side-islands`.
 
 ### Out of the way
 
@@ -213,10 +226,7 @@ gsettings --schemadir $S reset org.gnome.shell.extensions.dynamic-island blur
 | `palette-shortcut` | `['<Super>space']` | Shortcut that opens the command palette. |
 | `notes-folder` | `''` | Folder of Markdown notes the palette searches. Empty: no notes search. `~` works. |
 | `inbox-folder` | `''` | Where quick notes (`n text`) are saved: a path, or a folder inside the notes folder. Empty: the notes folder itself. |
-| `side-islands` | `true` | Open the left and right side islands by pushing the pointer against a screen edge. |
-| `side-edge-skip` | `[]` | Apps whose focused window owns a screen edge: `"app-id"` for both edges or `"app-id:left"` / `"app-id:right"`. Pushing that edge then does not open a side island. |
-| `agenda-file` | `''` | Plain text file whose first lines show as "Coming up" in the right island. A path, or a file inside the notes folder. Empty: hidden. |
-| `focus-log` | `''` | CSV where finished focus sessions are logged. A path, or a file inside the notes folder. Empty: the extension's data folder. |
+| `cc-layout` | `''` | The iOS control center's layout (order, sizes, folders, hidden tiles) as JSON. Set from the edit mode; reset it to go back to the default. |
 
 ## Keyboard shortcuts
 
@@ -225,13 +235,21 @@ gsettings --schemadir $S reset org.gnome.shell.extensions.dynamic-island blur
 | `Super+Space` | Open the command palette (changeable with `palette-shortcut`). |
 | `Super+S` | Open the control center (GNOME's own Quick Settings shortcut). |
 | `Super+V` | Open the notification center (GNOME's own calendar and notifications shortcut). |
-| `Escape` | Close the palette or a side island. |
+| `Escape` | Close the palette or an open view. |
 | Pointer on the top edge | Bring back an island that slid away. |
-| Pointer pushed against the left or right edge | Open a side island. |
+| Drag the pill down, or swipe down with three fingers (iOS theme) | Pull the island open. |
 
 ## Colour themes
 
-On its own, the island is violet and needs nothing else. If you use the Mor theme from [himura-desktop](https://github.com/HIMURAw/himura-desktop), its `tema-rengi` command recolours the island live: the extension reads `~/.config/tema/current.json` and swaps its stylesheet whenever the file changes. The names it knows are `turkuaz`, `yesil`, `mavi`, `mor`, `cam` and `gri`; `cam` also gives it rounded corners and a white frost. A missing or unknown theme keeps the violet.
+On its own, the island is violet and needs nothing else. If you use the Mor theme from [himura-desktop](https://github.com/HIMURAw/himura-desktop), its `tema-rengi` command recolours the island live: the extension reads `~/.config/tema/current.json` and swaps its stylesheet whenever the file changes. The names it knows are `turkuaz`, `yesil`, `mavi`, `mor`, `cam`, `gri`, `fume` and `ios`: `cam` gives it rounded corners and a white frost, `fume` smoked glass, and `ios` the [iOS theme](#ios-theme). A missing or unknown theme keeps the violet.
+
+Without himura-desktop, choose a theme by writing the file yourself; the island switches at once:
+
+```bash
+mkdir -p ~/.config/tema && echo '{"name": "ios"}' > ~/.config/tema/current.json
+```
+
+For a liquid theme like `ios`, an optional `"tint"` from 0 to 1 goes from clearer to more tinted glass (0.5 by default).
 
 ## Troubleshooting
 
@@ -243,7 +261,6 @@ On its own, the island is violet and needs nothing else. If you use the Mor them
   - **Blur my Shell:** turn off its *panel* blur, or a strip can stay at the top of the screen. Its other blurs are fine.
 - **Fullscreen apps:** by default the island slides away in fullscreen and when a window reaches under it. To keep it visible all the time, set `auto-hide` to `never`; to hide it only in fullscreen, use `fullscreen`.
 - **Slow or choppy graphics:** turn off `blur`.
-- **A side island opens when I do not want it (a sidebar at the screen edge):** add the app to `side-edge-skip`, or turn off `side-islands`.
 - **No Charge Limit toggle:** it only shows when `asusd` is running (ASUS laptops with asusctl).
 - **Logs:**
 
