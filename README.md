@@ -2,12 +2,14 @@
 
 A GNOME Shell extension that turns the top bar into a small frosted-glass island in the middle of the screen, with a control center, notifications, now playing, live activities and a command palette.
 
-<p align="center"><img src="screenshots/compact.png" alt="The collapsed island: time, date and battery, with the notification bell on its left and the now playing bubble on its right" width="640"></p>
+<p align="center"><img src="screenshots/compact.png" alt="The collapsed island in the iOS theme: time, date, Wi-Fi, Do Not Disturb and battery in a drop hanging from the top edge" width="640"></p>
 
 <p align="center">
-  <img src="screenshots/control-center.png" alt="The open island: clock, connectivity, open apps, volume, toggles, extension icons and system buttons" width="420">
+  <img src="screenshots/control-center.png" alt="The open island: clock, battery, connectivity, now playing, volume, toggles and system buttons" width="420">
   <img src="screenshots/notification-center.png" alt="The notification center: this week and the notifications as cards" width="420">
 </p>
+
+<p align="center"><sub>Screenshots in the <a href="#ios-theme">iOS theme</a>. On its own the island is violet frosted glass.</sub></p>
 
 **Contents:** [Features](#features) · [iOS theme](#ios-theme) · [Requirements](#requirements) · [Install](#install) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) · [Colour themes](#colour-themes) · [Troubleshooting](#troubleshooting) · [Translating](#translating) · [Contributing](#contributing)
 
@@ -42,7 +44,7 @@ Your screen will show different tiles from the screenshot above: it depends on w
 
 Pick `ios` as the colour theme (see [Colour themes](#colour-themes)) and the island becomes a drop of liquid glass hanging from the top edge:
 
-<img src="screenshots/ios-control-center.webp" alt="The iOS theme's control center" width="560">
+<img src="screenshots/ios-control-center.webp" alt="The iOS theme's control center hanging from the top edge over the wallpaper" width="560">
 
 - **Liquid glass:** the rim refracts and colours what is behind it, the drop casts a soft shadow, and the rim light follows the pointer. It wobbles a little as it opens and closes.
 - **Pull to open:** drag the pill down, or swipe down with three fingers. The left half opens the notifications, the right half the controls. Swipe up with three fingers to close.
